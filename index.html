@@ -1,1182 +1,945 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0c0d0f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
 <title>Countdown</title>
 
-<link rel="manifest" href="manifest.json" />
-<link rel="apple-touch-icon" href="icon.png" />
-
-<meta name="theme-color" content="#08111f" />
-<meta name="apple-mobile-web-app-capable" content="yes" />
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-
 <style>
-
-/* ========================================================= */
-/* ======================= ROOT ============================ */
-/* ========================================================= */
-
 :root {
-
-  --bg-1: #08111f;
-  --bg-2: #0d1b33;
-  --bg-3: #163866;
-
-  --glass: rgba(255,255,255,0.10);
-  --glass-strong: rgba(255,255,255,0.16);
-  --glass-border: rgba(255,255,255,0.14);
-
-  --text-main: rgba(255,255,255,0.96);
-  --text-soft: rgba(255,255,255,0.72);
-  --text-faint: rgba(255,255,255,0.52);
-
-  --accent-a: #6ad5ff;
-  --accent-b: #7b9dff;
-  --accent-c: #9fbcff;
-
-  --shadow-large:
-    0 20px 40px rgba(0,0,0,0.35),
-    inset 0 1px 0 rgba(255,255,255,0.06);
-
-  --blur-main: blur(28px);
-
-  --radius-main: 34px;
-  --radius-card: 26px;
-
+  --bg: #0c0d0f;
+  --surface: #141619;
+  --border: #25282c;
+  --text: #f3f3f0;
+  --muted: #858a90;
+  --accent: #d3f477;
+  --radius: 16px;
 }
-
-/* ========================================================= */
-/* ======================= GLOBAL ========================== */
-/* ========================================================= */
 
 * {
   box-sizing: border-box;
-  -webkit-tap-highlight-color: transparent;
+  margin: 0;
+  padding: 0;
 }
 
 html {
-  height: 100%;
+  min-height: 100%;
+  color-scheme: dark;
 }
 
 body {
-
-  margin: 0;
-  min-height: 100%;
-
+  min-height: 100vh;
+  min-height: 100svh;
+  background: var(--bg);
+  color: var(--text);
   font-family:
     -apple-system,
     BlinkMacSystemFont,
     "SF Pro Display",
-    "SF Pro Text",
-    Inter,
-    system-ui,
+    "Segoe UI",
     sans-serif;
-
-  color: var(--text-main);
-
+  -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
-
-  display: flex;
-  justify-content: center;
-  align-items: center;
-
-  background:
-    radial-gradient(circle at top left, rgba(80,140,255,0.45), transparent 32%),
-    radial-gradient(circle at top right, rgba(0,200,255,0.28), transparent 24%),
-    radial-gradient(circle at bottom left, rgba(110,130,255,0.24), transparent 26%),
-    linear-gradient(160deg, var(--bg-1), var(--bg-2), var(--bg-3));
-
-  position: relative;
-
 }
 
-/* ========================================================= */
-/* =================== FLOATING ORBS ======================= */
-/* ========================================================= */
-
-.orb {
-
-  position: fixed;
-  border-radius: 999px;
-  filter: blur(40px);
-  opacity: 0.45;
-  pointer-events: none;
-
+button {
+  font: inherit;
 }
 
-.orb-a {
-
-  width: 240px;
-  height: 240px;
-
-  background: #2c6cff;
-
-  top: -40px;
-  left: -40px;
-
-  animation: driftA 18s ease-in-out infinite;
-
-}
-
-.orb-b {
-
-  width: 280px;
-  height: 280px;
-
-  background: #00b7ff;
-
-  bottom: -60px;
-  right: -60px;
-
-  animation: driftB 24s ease-in-out infinite;
-
-}
-
-.orb-c {
-
-  width: 180px;
-  height: 180px;
-
-  background: #7b8fff;
-
-  top: 50%;
-  left: 50%;
-
-  transform: translate(-50%, -50%);
-
-  animation: driftC 20s ease-in-out infinite;
-
-}
-
-@keyframes driftA {
-
-  0% {
-    transform: translate(0px, 0px);
-  }
-
-  50% {
-    transform: translate(50px, 20px);
-  }
-
-  100% {
-    transform: translate(0px, 0px);
-  }
-
-}
-
-@keyframes driftB {
-
-  0% {
-    transform: translate(0px, 0px);
-  }
-
-  50% {
-    transform: translate(-40px, -25px);
-  }
-
-  100% {
-    transform: translate(0px, 0px);
-  }
-
-}
-
-@keyframes driftC {
-
-  0% {
-    transform: translate(-50%, -50%) scale(1);
-  }
-
-  50% {
-    transform: translate(-50%, -52%) scale(1.08);
-  }
-
-  100% {
-    transform: translate(-50%, -50%) scale(1);
-  }
-
-}
-
-/* ========================================================= */
-/* ===================== MAIN SHELL ======================== */
-/* ========================================================= */
-
-.app-shell {
-
-  width: min(92vw, 1100px);
-
-  padding-top: max(20px, env(safe-area-inset-top));
-  padding-bottom: max(20px, env(safe-area-inset-bottom));
-
-  min-height: 100dvh;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  position: relative;
-  z-index: 5;
-
-}
-
-/* ========================================================= */
-/* ===================== GLASS PANEL ======================= */
-/* ========================================================= */
-
-.glass-panel {
-
+.app {
   width: 100%;
-
-  max-height: calc(100dvh - 40px);
-
-  overflow: hidden;
-
-  position: relative;
-
-  overflow: hidden;
-
-  border-radius: var(--radius-main);
-
-  background:
-    linear-gradient(
-      180deg,
-      rgba(255,255,255,0.15),
-      rgba(255,255,255,0.07)
-    );
-
-  backdrop-filter: var(--blur-main);
-  -webkit-backdrop-filter: var(--blur-main);
-
-  border: 1px solid var(--glass-border);
-
-  box-shadow: var(--shadow-large);
-
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   padding:
-    max(20px, env(safe-area-inset-top))
+    max(28px, env(safe-area-inset-top))
     22px
-    max(24px, env(safe-area-inset-bottom))
-    22px;
-
+    max(28px, env(safe-area-inset-bottom));
 }
 
-.glass-panel::before {
-
-  content: "";
-
-  position: absolute;
-
-  inset: 0;
-
-  background:
-    linear-gradient(
-      120deg,
-      rgba(255,255,255,0.14),
-      transparent,
-      rgba(255,255,255,0.05)
-    );
-
-  pointer-events: none;
-
+.container {
+  width: 100%;
+  max-width: 620px;
+  margin: auto;
 }
 
-/* ========================================================= */
-/* ===================== HEADER ============================ */
-/* ========================================================= */
+/* HEADER */
 
 .header {
-
   display: flex;
-  justify-content: space-between;
   align-items: center;
-
-  margin-bottom: 22px;
-
+  justify-content: space-between;
+  margin-bottom: 55px;
 }
 
-.title-group {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
+.brand {
+  font-size: 14px;
+  font-weight: 650;
+  letter-spacing: -0.3px;
 }
 
-.main-title {
-
-  margin: 0;
-
-  font-size: clamp(2rem, 7vw, 2.8rem);
-  font-weight: 700;
-
-  letter-spacing: -0.04em;
-
-}
-
-.subtitle {
-
-  color: var(--text-soft);
-
-  font-size: 0.95rem;
-
-}
-
-.live-pill {
-
-  padding: 10px 14px;
-
-  border-radius: 999px;
-
-  background: rgba(255,255,255,0.09);
-
-  border: 1px solid rgba(255,255,255,0.12);
-
+.status {
   display: flex;
   align-items: center;
   gap: 8px;
-
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
 }
 
-.live-dot {
-
-  width: 8px;
-  height: 8px;
-
-  border-radius: 999px;
-
-  background: #8fff8f;
-
-  box-shadow:
-    0 0 10px #8fff8f,
-    0 0 20px #8fff8f;
-
-  animation: pulseDot 2s infinite;
-
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 9px rgba(211,244,119,.45);
+  animation: pulse 2s infinite;
 }
 
-@keyframes pulseDot {
-
-  0% {
-    transform: scale(1);
-    opacity: 1;
-  }
-
-  50% {
-    transform: scale(1.25);
-    opacity: 0.7;
-  }
-
-  100% {
-    transform: scale(1);
-    opacity: 1;
-  }
-
+@keyframes pulse {
+  50% { opacity: .4; }
 }
 
-.live-text {
+/* COUNTDOWN */
 
-  font-size: 0.82rem;
-  color: var(--text-soft);
-
+.intro {
+  margin-bottom: 30px;
 }
 
-/* ========================================================= */
-/* ===================== HERO CARD ========================= */
-/* ========================================================= */
-
-.hero-card {
-
-  position: relative;
-
-  border-radius: 30px;
-
-  background:
-    linear-gradient(
-      180deg,
-      rgba(255,255,255,0.13),
-      rgba(255,255,255,0.06)
-    );
-
-  border: 1px solid rgba(255,255,255,0.12);
-
-  padding: 20px;
-
-  overflow: hidden;
-
-}
-
-.hero-card::after {
-
-  content: "";
-
-  position: absolute;
-
-  inset: 0;
-
-  background:
-    radial-gradient(circle at top right, rgba(255,255,255,0.15), transparent 34%);
-
-  pointer-events: none;
-
-}
-
-.progress-top {
-
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-
-  margin-bottom: 16px;
-
-}
-
-.progress-label {
-
-  font-size: 0.92rem;
-  color: var(--text-soft);
-
-}
-
-.progress-value {
-
-  font-size: 1.05rem;
-  font-weight: 700;
-
-}
-
-/* ========================================================= */
-/* =================== PROGRESS TRACK ====================== */
-/* ========================================================= */
-
-.progress-track {
-
-  width: 100%;
-  height: 18px;
-
-  border-radius: 999px;
-
-  overflow: hidden;
-
-  background: rgba(255,255,255,0.08);
-
-  position: relative;
-
-  margin-bottom: 14px;
-
-}
-
-.progress-track::before {
-
-  content: "";
-
-  position: absolute;
-  inset: 0;
-
-  background:
-    linear-gradient(
-      180deg,
-      rgba(255,255,255,0.06),
-      transparent
-    );
-
-}
-
-.progress-fill {
-
-  height: 100%;
-
-  width: 0%;
-
-  border-radius: 999px;
-
-  background:
-    linear-gradient(
-      90deg,
-      #7be7ff,
-      #83b7ff,
-      #8f8dff
-    );
-
-  position: relative;
-
-  overflow: hidden;
-
-  transition: width 0.12s linear;
-
-}
-
-.progress-fill::after {
-
-  content: "";
-
-  position: absolute;
-
-  inset: 0;
-
-  background:
-    linear-gradient(
-      120deg,
-      transparent,
-      rgba(255,255,255,0.45),
-      transparent
-    );
-
-  animation: shimmer 3s linear infinite;
-
-}
-
-@keyframes shimmer {
-
-  0% {
-    transform: translateX(-100%);
-  }
-
-  100% {
-    transform: translateX(100%);
-  }
-
-}
-
-/* ========================================================= */
-/* ======================= META ============================ */
-/* ========================================================= */
-
-.meta-row {
-
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-
-  gap: 14px;
-
-  color: var(--text-soft);
-
-  font-size: 0.84rem;
-
-}
-
-.meta-block {
-
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-
-}
-
-.meta-value {
-
-  color: white;
+.eyebrow {
+  color: var(--muted);
+  font-size: 11px;
   font-weight: 600;
-
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 15px;
 }
 
-/* ========================================================= */
-/* ======================= GRID ============================ */
-/* ========================================================= */
+.heading {
+  font-size: clamp(36px, 7vw, 54px);
+  font-weight: 650;
+  letter-spacing: -2.8px;
+  line-height: 1.05;
+}
 
-.grid {
+.subtitle {
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
 
-  margin-top: 22px;
-
+.timer {
   display: grid;
-
-  grid-template-columns: repeat(4, 1fr);
-
-  gap: 14px;
-
+  grid-template-columns: 1.25fr 1fr 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 27px;
 }
 
-/* ========================================================= */
-/* ====================== TIME CARD ======================== */
-/* ========================================================= */
-
-.time-card {
-
+.time-box {
   min-width: 0;
-
-  position: relative;
-
-  overflow: hidden;
-
-  border-radius: var(--radius-card);
-
-  background:
-    linear-gradient(
-      180deg,
-      rgba(255,255,255,0.12),
-      rgba(255,255,255,0.05)
-    );
-
-  border: 1px solid rgba(255,255,255,0.11);
-
-  padding: 18px 16px;
-
-  min-height: 108px;
-
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-
-  transition:
-    transform 0.3s ease,
-    background 0.3s ease,
-    border 0.3s ease;
-
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px 12px;
+  text-align: center;
 }
 
-.time-card:active {
-
-  transform: scale(0.98);
-
-}
-
-.time-card::before {
-
-  content: "";
-
-  position: absolute;
-
-  inset: 0;
-
-  background:
-    radial-gradient(circle at top left, rgba(255,255,255,0.16), transparent 40%);
-
-  pointer-events: none;
-
-}
-
-.time-value {
-
-  font-size: clamp(1.7rem, 6vw, 3rem);
-
-  font-weight: 700;
-
-  letter-spacing: -0.05em;
-
-  line-height: 1;
-
-  margin-bottom: 10px;
-
+.time-number {
+  font-size: clamp(25px, 5vw, 42px);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -2px;
+  line-height: 1.1;
 }
 
 .time-label {
-
-  font-size: 0.78rem;
-
-  letter-spacing: 0.16em;
-
-  color: var(--text-soft);
-
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1.3px;
+  margin-top: 9px;
 }
 
-/* ========================================================= */
-/* ======================= FOOTER ========================== */
-/* ========================================================= */
+/* PROGRESS */
+
+.progress-section {
+  margin-bottom: 48px;
+}
+
+.progress-info {
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 11px;
+  margin-bottom: 11px;
+}
+
+.progress-percent {
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.progress-track {
+  width: 100%;
+  height: 3px;
+  background: #25282c;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--accent);
+  border-radius: 20px;
+  transition: width .5s linear;
+}
+
+/* STATISTICS */
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.section-title {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -.2px;
+}
+
+.section-note {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.stat-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 17px;
+  min-width: 0;
+  transition: border-color .2s;
+}
+
+.stat-card[open] {
+  border-color: #505b3d;
+}
+
+.stat-card summary {
+  list-style: none;
+  cursor: pointer;
+}
+
+.stat-card summary::-webkit-details-marker {
+  display: none;
+}
+
+.stat-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.stat-icon {
+  color: var(--accent);
+  font-size: 17px;
+}
+
+.stat-expand {
+  color: var(--muted);
+  font-size: 12px;
+  transition: transform .2s;
+}
+
+.stat-card[open] .stat-expand {
+  transform: rotate(45deg);
+}
+
+.stat-value {
+  font-size: clamp(21px, 4vw, 27px);
+  font-weight: 600;
+  letter-spacing: -1px;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.stat-label {
+  color: var(--muted);
+  font-size: 11px;
+  margin-top: 6px;
+  letter-spacing: .2px;
+}
+
+.stat-description {
+  border-top: 1px solid var(--border);
+  padding-top: 12px;
+  margin-top: 14px;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+/* RANDOM FACT */
+
+.fact-box {
+  margin-top: 15px;
+  padding: 19px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: #111315;
+}
+
+.fact-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 13px;
+}
+
+.fact-heading {
+  color: var(--accent);
+  font-size: 10px;
+  font-weight: 650;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.shuffle-button {
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 7px 10px;
+  font-size: 11px;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.shuffle-button:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.shuffle-button:focus-visible,
+.stat-card summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.fact-text {
+  color: #d1d3ce;
+  font-size: 13px;
+  line-height: 1.7;
+  min-height: 44px;
+}
+
+/* FOOTER */
 
 .footer {
-
-  margin-top: 22px;
-
+  margin-top: 35px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
   display: flex;
-  justify-content: center;
-
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: .4px;
 }
 
-.footer-pill {
+/* END SCREEN */
 
-  padding: 12px 16px;
-
-  border-radius: 999px;
-
-  background: rgba(255,255,255,0.07);
-
-  border: 1px solid rgba(255,255,255,0.1);
-
-  font-size: 0.84rem;
-
-  color: var(--text-soft);
-
+.finished {
+  text-align: center;
+  animation: appear 1.2s ease;
 }
 
-/* ========================================================= */
-/* ===================== END SCREEN ======================== */
-/* ========================================================= */
-
-.end-screen {
-
-  position: fixed;
-  inset: 0;
-
-  display: flex;
-  justify-content: center;
-  align-items: center;
-
-  flex-direction: column;
-
-  gap: 20px;
-
-  background:
-    radial-gradient(circle at top, rgba(120,160,255,0.3), transparent 40%),
-    linear-gradient(180deg, #07101f, #10254a);
-
-  z-index: 99999;
-
-  animation: fadeInEnd 1.2s ease forwards;
-
+.finished-icon {
+  font-size: 34px;
+  margin-bottom: 24px;
 }
 
-.end-title {
-
-  font-size: clamp(2.5rem, 10vw, 4rem);
-
-  font-weight: 700;
-
-  letter-spacing: -0.06em;
-
+.finished h1 {
+  font-size: clamp(35px, 8vw, 55px);
+  letter-spacing: -2.5px;
+  font-weight: 650;
 }
 
-.end-sub {
-
-  color: var(--text-soft);
-
-  font-size: 1rem;
-
+.finished p {
+  color: var(--muted);
+  font-size: 14px;
+  margin-top: 14px;
 }
 
-@keyframes fadeInEnd {
-
+@keyframes appear {
   from {
     opacity: 0;
-    transform: scale(1.05);
+    transform: translateY(12px);
   }
-
   to {
     opacity: 1;
-    transform: scale(1);
+    transform: translateY(0);
   }
-
 }
 
-/* ========================================================= */
-/* ====================== CONFETTI ========================= */
-/* ========================================================= */
-
-.confetti {
-
-  position: fixed;
-
-  width: 8px;
-  height: 8px;
-
-  top: -20px;
-
-  border-radius: 999px;
-
-  animation: confettiFall linear forwards;
-
-  pointer-events: none;
-
-  z-index: 999999;
-
-}
-
-@keyframes confettiFall {
-
-  to {
-    transform:
-      translateY(120vh)
-      rotate(720deg);
-
-    opacity: 0;
-  }
-
-}
-
-/* ========================================================= */
-/* ==================== RESPONSIVE ========================= */
-/* ========================================================= */
-
-@media (max-width: 900px) {
-
-  .grid {
-
-    grid-template-columns: repeat(2, 1fr);
-
-  }
-
-  
-
-}
+/* RESPONSIVE */
 
 @media (max-width: 480px) {
-
-  .glass-panel {
-
-    padding-left: 18px;
-    padding-right: 18px;
-
+  .app {
+    padding-left: 17px;
+    padding-right: 17px;
   }
 
-  .grid {
-
-    gap: 12px;
-
+  .header {
+    margin-bottom: 42px;
   }
 
-  .time-card {
-
-    min-height: 108px;
-
+  .heading {
+    letter-spacing: -2px;
   }
 
+  .timer {
+    gap: 6px;
+  }
+
+  .time-box {
+    padding: 17px 5px;
+    border-radius: 12px;
+  }
+
+  .time-number {
+    font-size: clamp(23px, 7vw, 32px);
+    letter-spacing: -1.5px;
+  }
+
+  .time-label {
+    font-size: 9px;
+    letter-spacing: .7px;
+  }
+
+  .progress-section {
+    margin-bottom: 38px;
+  }
+
+  .stats-grid {
+    gap: 8px;
+  }
+
+  .stat-card {
+    padding: 14px;
+    border-radius: 12px;
+  }
+
+  .stat-value {
+    font-size: clamp(19px, 5vw, 24px);
+  }
+
+  .footer {
+    flex-wrap: wrap;
+  }
 }
 
-/* ========================================================= */
-/* ================= REDUCED MOTION ======================== */
-/* ========================================================= */
+@media (max-width: 340px) {
+  .time-number {
+    font-size: 21px;
+  }
+
+  .time-label {
+    font-size: 8px;
+  }
+
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+}
 
 @media (prefers-reduced-motion: reduce) {
-
-  * {
-    animation: none !important;
-    transition: none !important;
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
   }
-
 }
-
 </style>
 </head>
+
 <body>
 
-<div class="orb orb-a"></div>
-<div class="orb orb-b"></div>
-<div class="orb orb-c"></div>
+<main class="app" id="app">
+<div class="container">
 
-<div class="app-shell">
+  <header class="header">
+    <div class="brand">Countdown.</div>
 
-  <div class="glass-panel">
+    <div class="status">
+      <span class="status-dot"></span>
+      Live
+    </div>
+  </header>
 
-    <div class="header">
+  <section class="intro">
+    <div class="eyebrow">A little closer, every second.</div>
 
-      <div class="title-group">
+    <h1 class="heading">Until then.</h1>
 
-        <h1 class="main-title">Countdown</h1>
+    <p class="subtitle">
+      Some things are worth waiting for.
+    </p>
+  </section>
 
-        <div class="subtitle">
-          February 3, 2028 • EST
-        </div>
+  <section class="timer" aria-label="Time remaining" aria-live="off">
 
-      </div>
-
-      <div class="live-pill">
-
-        <div class="live-dot"></div>
-
-        <div class="live-text">
-          Live
-        </div>
-
-      </div>
-
+    <div class="time-box">
+      <div class="time-number" id="days">000</div>
+      <div class="time-label">DAYS</div>
     </div>
 
-    <div class="hero-card">
+    <div class="time-box">
+      <div class="time-number" id="hours">00</div>
+      <div class="time-label">HOURS</div>
+    </div>
 
-      <div class="progress-top">
+    <div class="time-box">
+      <div class="time-number" id="minutes">00</div>
+      <div class="time-label">MINS</div>
+    </div>
 
-        <div class="progress-label">
-          Progress
-        </div>
+    <div class="time-box">
+      <div class="time-number" id="seconds">00</div>
+      <div class="time-label">SECS</div>
+    </div>
 
-        <div class="progress-value" id="progressValue">
-          0.00%
-        </div>
+  </section>
 
-      </div>
+  <section class="progress-section">
 
-      <div class="progress-track">
-        <div class="progress-fill" id="progressFill"></div>
-      </div>
+    <div class="progress-info">
+      <span>Time elapsed</span>
+      <span class="progress-percent" id="percentage">0.00%</span>
+    </div>
 
-      <div class="meta-row">
+    <div
+      class="progress-track"
+      role="progressbar"
+      aria-label="Countdown progress"
+      aria-valuemin="0"
+      aria-valuemax="100"
+      aria-valuenow="0"
+      id="progressTrack"
+    >
+      <div class="progress-fill" id="progress"></div>
+    </div>
 
-        <div class="meta-block">
-          <div>Days elapsed</div>
-          <div class="meta-value" id="elapsedDays">
-            0
+  </section>
+
+  <section>
+
+    <div class="section-header">
+      <div class="section-title">While you wait...</div>
+      <div class="section-note">Estimated statistics</div>
+    </div>
+
+    <div class="stats-grid">
+
+      <details class="stat-card">
+        <summary>
+          <div class="stat-top">
+            <span class="stat-icon">♥</span>
+            <span class="stat-expand">+</span>
           </div>
+          <div class="stat-value" id="heartbeats">0</div>
+          <div class="stat-label">Heartbeats</div>
+        </summary>
+        <div class="stat-description">
+          Based on an estimated average of 72 heartbeats
+          per minute. Your actual heart rate varies.
         </div>
+      </details>
 
-        <div class="meta-block" style="text-align:right;">
-          <div>Timezone</div>
-          <div class="meta-value">
-            EST
+      <details class="stat-card">
+        <summary>
+          <div class="stat-top">
+            <span class="stat-icon">↗</span>
+            <span class="stat-expand">+</span>
           </div>
+          <div class="stat-value" id="breaths">0</div>
+          <div class="stat-label">Breaths taken</div>
+        </summary>
+        <div class="stat-description">
+          Based on approximately 16 breaths per minute.
+          A resting adult's actual breathing rate varies.
         </div>
+      </details>
 
-      </div>
+      <details class="stat-card">
+        <summary>
+          <div class="stat-top">
+            <span class="stat-icon">◉</span>
+            <span class="stat-expand">+</span>
+          </div>
+          <div class="stat-value" id="blinks">0</div>
+          <div class="stat-label">Times you blink</div>
+        </summary>
+        <div class="stat-description">
+          Estimated at 15 blinks per minute during
+          16 waking hours per day.
+        </div>
+      </details>
+
+      <details class="stat-card">
+        <summary>
+          <div class="stat-top">
+            <span class="stat-icon">☾</span>
+            <span class="stat-expand">+</span>
+          </div>
+          <div class="stat-value" id="sleep">0</div>
+          <div class="stat-label">Hours asleep</div>
+        </summary>
+        <div class="stat-description">
+          Assuming approximately 8 hours of sleep
+          every 24 hours.
+        </div>
+      </details>
+
+      <details class="stat-card">
+        <summary>
+          <div class="stat-top">
+            <span class="stat-icon">✳</span>
+            <span class="stat-expand">+</span>
+          </div>
+          <div class="stat-value" id="words">0</div>
+          <div class="stat-label">Words spoken</div>
+        </summary>
+        <div class="stat-description">
+          A playful estimate based on 16,000 words
+          per day. Actual speaking habits differ greatly.
+        </div>
+      </details>
+
+      <details class="stat-card">
+        <summary>
+          <div class="stat-top">
+            <span class="stat-icon">↟</span>
+            <span class="stat-expand">+</span>
+          </div>
+          <div class="stat-value" id="steps">0</div>
+          <div class="stat-label">Steps taken</div>
+        </summary>
+        <div class="stat-description">
+          Based on an illustrative average of
+          5,000 steps per day.
+        </div>
+      </details>
+
+      <details class="stat-card">
+        <summary>
+          <div class="stat-top">
+            <span class="stat-icon">◎</span>
+            <span class="stat-expand">+</span>
+          </div>
+          <div class="stat-value" id="distance">0</div>
+          <div class="stat-label">Miles around the Sun</div>
+        </summary>
+        <div class="stat-description">
+          Earth travels around the Sun at roughly
+          66,000 miles per hour. This estimate uses
+          that speed for the remaining time.
+        </div>
+      </details>
+
+      <details class="stat-card">
+        <summary>
+          <div class="stat-top">
+            <span class="stat-icon">☽</span>
+            <span class="stat-expand">+</span>
+          </div>
+          <div class="stat-value" id="moons">0</div>
+          <div class="stat-label">Lunar cycles</div>
+        </summary>
+        <div class="stat-description">
+          Estimated using an average lunar cycle
+          of approximately 29.53 days.
+        </div>
+      </details>
 
     </div>
 
-    <div class="grid">
+  </section>
 
-      <div class="time-card">
-        <div class="time-value" id="years">0</div>
-        <div class="time-label">YEARS</div>
-      </div>
+  <section class="fact-box">
 
-      <div class="time-card">
-        <div class="time-value" id="months">0</div>
-        <div class="time-label">MONTHS</div>
-      </div>
+    <div class="fact-header">
+      <div class="fact-heading">Something to think about</div>
 
-      <div class="time-card">
-        <div class="time-value" id="weeks">0</div>
-        <div class="time-label">WEEKS</div>
-      </div>
-
-      <div class="time-card">
-        <div class="time-value" id="days">0</div>
-        <div class="time-label">DAYS</div>
-      </div>
-
-      <div class="time-card">
-        <div class="time-value" id="hours">0</div>
-        <div class="time-label">HOURS</div>
-      </div>
-
-      <div class="time-card">
-        <div class="time-value" id="minutes">0</div>
-        <div class="time-label">MINUTES</div>
-      </div>
-
-      <div class="time-card" style="grid-column: span 2;">
-        <div class="time-value" id="seconds">0</div>
-        <div class="time-label">SECONDS</div>
-      </div>
-
+      <button
+        class="shuffle-button"
+        type="button"
+        id="shuffle"
+      >
+        ↻ Surprise me
+      </button>
     </div>
 
-    <div class="footer">
+    <p class="fact-text" id="fact" aria-live="polite">
+      The Earth travels around the Sun at approximately
+      66,000 miles per hour. You're moving much faster
+      than you probably feel.
+    </p>
 
-      <div class="footer-pill" id="footerText">
-        Every second counts.
-      </div>
+  </section>
 
-    </div>
-
-  </div>
+  <footer class="footer">
+    <span>EVERY SECOND COUNTS.</span>
+    <span>TIME KEEPS MOVING.</span>
+  </footer>
 
 </div>
+</main>
 
 <script>
 
-/* ========================================================= */
-/* ===================== EST OFFSET ======================== */
-/* ========================================================= */
+/* =========================================
+   COUNTDOWN CONFIGURATION
+========================================= */
 
-function getESTOffsetMs() {
+// February 3, 2028 at 4:00 PM Eastern Standard Time.
+// The target is intentionally never displayed in the interface.
 
-  const now = new Date();
+const START = new Date(
+  "2026-02-03T00:00:00-05:00"
+).getTime();
 
-  const est = new Date(
-    new Intl.DateTimeFormat(
-      "en-US",
-      {
-        timeZone: "America/New_York",
-        year: "numeric",
-        month: "2-digit",
-        day: "2-digit",
-        hour: "2-digit",
-        minute: "2-digit",
-        second: "2-digit",
-        hour12: false
-      }
-    ).format(now)
-  );
+const END = new Date(
+  "2028-02-03T16:00:00-05:00"
+).getTime();
 
-  return est.getTime() - now.getTime();
 
+/* =========================================
+   ELEMENTS
+========================================= */
+
+const el = id => document.getElementById(id);
+
+const numberFormat = new Intl.NumberFormat("en-US", {
+  maximumFractionDigits: 0
+});
+
+function formatNumber(value) {
+  return numberFormat.format(Math.max(0, Math.floor(value)));
 }
 
-const EST_OFFSET = getESTOffsetMs();
 
-/* ========================================================= */
-/* ======================= DATES =========================== */
-/* ========================================================= */
-
-const START = new Date("2026-02-03T00:00:00-05:00").getTime();
-const MID   = new Date("2027-02-03T00:00:00-05:00").getTime();
-const END   = new Date("2028-02-03T00:00:00-05:00").getTime();
-
-/* ========================================================= */
-/* ===================== REFERENCES ======================== */
-/* ========================================================= */
-
-const yearsEl = document.getElementById("years");
-const monthsEl = document.getElementById("months");
-const weeksEl = document.getElementById("weeks");
-const daysEl = document.getElementById("days");
-const hoursEl = document.getElementById("hours");
-const minutesEl = document.getElementById("minutes");
-const secondsEl = document.getElementById("seconds");
-
-const progressFill = document.getElementById("progressFill");
-const progressValue = document.getElementById("progressValue");
-const elapsedDays = document.getElementById("elapsedDays");
-const footerText = document.getElementById("footerText");
-
-/* ========================================================= */
-/* ====================== UTILITIES ======================== */
-/* ========================================================= */
-
-function nowEST() {
-  return Date.now() + EST_OFFSET;
-}
-
-function pad(value) {
-  return String(value).padStart(2, "0");
-}
-
-/* ========================================================= */
-/* ====================== CONFETTI ========================= */
-/* ========================================================= */
-
-function confetti(amount = 140) {
-
-  for (let i = 0; i < amount; i++) {
-
-    const piece = document.createElement("div");
-
-    piece.className = "confetti";
-
-    piece.style.left = Math.random() * 100 + "vw";
-
-    piece.style.background =
-      `hsl(${Math.random() * 360}, 100%, 65%)`;
-
-    piece.style.animationDuration =
-      2 + Math.random() * 3 + "s";
-
-    piece.style.opacity =
-      0.6 + Math.random() * 0.4;
-
-    document.body.appendChild(piece);
-
-    setTimeout(() => {
-      piece.remove();
-    }, 5000);
-
-  }
-
-}
-
-/* ========================================================= */
-/* =================== EVENT TRACKERS ====================== */
-/* ========================================================= */
-
-let halfwayTriggered = false;
-let endTriggered = false;
-
-/* ========================================================= */
-/* ====================== MAIN LOOP ======================== */
-/* ========================================================= */
+/* =========================================
+   COUNTDOWN
+========================================= */
 
 function update() {
 
-  const now = nowEST();
-
-  if (!halfwayTriggered && now >= MID) {
-
-    halfwayTriggered = true;
-
-    footerText.textContent = "One year remaining.";
-
-    confetti(120);
-
-  }
+  const now = Date.now();
 
   if (now >= END) {
-
-    if (!endTriggered) {
-
-      endTriggered = true;
-
-      confetti(240);
-
-    }
-
-    document.body.innerHTML = `
-
-      <div class="end-screen">
-
-        <div class="end-title">
-          📞 Call today?
-        </div>
-
-        <div class="end-sub">
-          February 3rd, 2028 has arrived.
-        </div>
-
-      </div>
-
-    `;
-
+    finish();
     return;
-
   }
 
   const remaining = END - now;
 
   const totalSeconds = Math.floor(remaining / 1000);
 
+  const days = Math.floor(totalSeconds / 86400);
+
+  const hours = Math.floor((totalSeconds % 86400) / 3600);
+
+  const minutes = Math.floor((totalSeconds % 3600) / 60);
+
   const seconds = totalSeconds % 60;
-  const totalMinutes = Math.floor(totalSeconds / 60);
 
-  const minutes = totalMinutes % 60;
-  const totalHours = Math.floor(totalMinutes / 60);
+  el("days").textContent = String(days).padStart(3, "0");
 
-  const hours = totalHours % 24;
-  const totalDays = Math.floor(totalHours / 24);
+  el("hours").textContent = String(hours).padStart(2, "0");
 
-  const years = Math.floor(totalDays / 365.25);
-  const months = Math.floor(totalDays / 30.44) % 12;
-  const weeks = Math.floor(totalDays / 7) % 4;
-  const days = totalDays % 7;
+  el("minutes").textContent = String(minutes).padStart(2, "0");
 
-  yearsEl.textContent = years;
-  monthsEl.textContent = months;
-  weeksEl.textContent = weeks;
-  daysEl.textContent = days;
-  hoursEl.textContent = pad(hours);
-  minutesEl.textContent = pad(minutes);
-  secondsEl.textContent = pad(seconds);
+  el("seconds").textContent = String(seconds).padStart(2, "0");
 
-  const rawPercent =
-    ((now - START) / (END - START)) * 100;
 
-  let shownPercent = rawPercent;
+  /* PROGRESS */
 
-  if (shownPercent >= 100) {
-    shownPercent = 100;
-  }
+  const percentage = Math.min(
+    100,
+    Math.max(0, ((now - START) / (END - START)) * 100)
+  );
 
-  progressFill.style.width =
-    shownPercent.toFixed(2) + "%";
+  el("percentage").textContent = percentage.toFixed(2) + "%";
 
-  progressValue.textContent =
-    shownPercent.toFixed(2) + "%";
+  el("progress").style.width = percentage + "%";
 
-  elapsedDays.textContent =
-    Math.floor((now - START) / 86400000);
+  el("progressTrack").setAttribute(
+    "aria-valuenow",
+    percentage.toFixed(2)
+  );
+
+
+  /* LIVE STATISTICS */
+
+  const secondsRemaining = remaining / 1000;
+
+  const daysRemaining = secondsRemaining / 86400;
+
+  const minutesRemaining = secondsRemaining / 60;
+
+  const hoursRemaining = secondsRemaining / 3600;
+
+
+  // Estimated heartbeats: 72 per minute
+  el("heartbeats").textContent =
+    formatNumber(minutesRemaining * 72);
+
+
+  // Estimated breaths: 16 per minute
+  el("breaths").textContent =
+    formatNumber(minutesRemaining * 16);
+
+
+  // Estimated blinks: 15 per minute, awake 16 hours/day
+  el("blinks").textContent =
+    formatNumber(minutesRemaining * (2 / 3) * 15);
+
+
+  // Estimated sleep: 8 hours per day
+  el("sleep").textContent =
+    formatNumber(daysRemaining * 8);
+
+
+  // Estimated words spoken: 16,000 per day
+  el("words").textContent =
+    formatNumber(daysRemaining * 16000);
+
+
+  // Estimated steps: 5,000 per day
+  el("steps").textContent =
+    formatNumber(daysRemaining * 5000);
+
+
+  // Earth orbiting the Sun: approximately 66,000 mph
+  el("distance").textContent =
+    formatNumber(hoursRemaining * 66000);
+
+
+  // Average lunar cycle: 29.53 days
+  el("moons").textContent =
+    (daysRemaining / 29.53).toFixed(1);
 
 }
 
-/* ========================================================= */
-/* ===================== UPDATE RATE ======================= */
-/* ========================================================= */
 
-setInterval(update, 100);
+/* =========================================
+   RANDOM FACT GENERATOR
+========================================= */
+
+const facts = [
+
+  "The Earth travels around the Sun at approximately 66,000 miles per hour. You're moving much faster than you probably feel.",
+
+  "Your heart can beat around 100,000 times in a single day. That's a remarkable amount of work happening without you thinking about it.",
+
+  "The average person spends roughly one-third of their life asleep. Eight hours a day adds up surprisingly quickly.",
+
+  "The Earth rotates at approximately 1,000 miles per hour at the equator. Even sitting completely still, you're moving.",
+
+  "A typical adult breathes approximately 12–20 times per minute while resting. Every breath happens without you needing to remember.",
+
+  "The Moon takes approximately 29.53 days to complete one cycle of phases. Time has its own rhythms, even beyond Earth.",
+
+  "At an average of 72 beats per minute, your heart beats more than 100,000 times every day.",
+
+  "Earth travels approximately 584 million miles around the Sun during one complete orbit.",
+
+  "You blink thousands of times every day. Most of those moments pass without you noticing.",
+
+  "The Sun itself orbits the center of the Milky Way at hundreds of thousands of miles per hour.",
+
+  "A year on Earth is approximately 365.24 days. Even our calendar has to account for the extra fraction.",
+
+  "Time doesn't stop for anyone. But sometimes, waiting makes every second feel a little more meaningful."
+
+];
+
+let lastFact = -1;
+
+function shuffleFact() {
+
+  let next;
+
+  do {
+    next = Math.floor(Math.random() * facts.length);
+  } while (next === lastFact);
+
+  lastFact = next;
+
+  const factElement = el("fact");
+
+  factElement.style.opacity = 0;
+
+  setTimeout(() => {
+    factElement.textContent = facts[next];
+    factElement.style.opacity = 1;
+  }, 150);
+
+}
+
+el("shuffle").addEventListener("click", shuffleFact);
+
+
+/* =========================================
+   FINISH SCREEN
+========================================= */
+
+let finished = false;
+
+function finish() {
+
+  if (finished) return;
+
+  finished = true;
+
+  el("app").innerHTML = `
+    <div class="container finished">
+      <div class="finished-icon">📞</div>
+      <h1>Call today?</h1>
+      <p>Some things are worth waiting for.</p>
+    </div>
+  `;
+
+}
+
+
+/* =========================================
+   START
+========================================= */
 
 update();
+
+setInterval(update, 1000);
 
 </script>
 
