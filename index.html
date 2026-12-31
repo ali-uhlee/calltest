@@ -3,22 +3,22 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#0c0d0f">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0b0b">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 
-<title>Countdown</title>
+<title>Until Then.</title>
 
 <style>
 :root {
-  --bg: #0c0d0f;
-  --surface: #141619;
-  --border: #25282c;
-  --text: #f3f3f0;
-  --muted: #858a90;
-  --accent: #d3f477;
-  --radius: 16px;
+  --black: #0b0b0b;
+  --panel: #141414;
+  --white: #f5f4ef;
+  --muted: #999991;
+  --yellow: #ffd900;
+  --red: #ee4035;
+  --line: #343434;
 }
 
 * {
@@ -28,23 +28,22 @@
 }
 
 html {
-  min-height: 100%;
+  height: 100%;
   color-scheme: dark;
 }
 
 body {
-  min-height: 100vh;
-  min-height: 100svh;
-  background: var(--bg);
-  color: var(--text);
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  background: var(--black);
+  color: var(--white);
   font-family:
-    -apple-system,
-    BlinkMacSystemFont,
-    "SF Pro Display",
-    "Segoe UI",
+    Arial,
+    Helvetica,
     sans-serif;
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
 }
 
 button {
@@ -52,349 +51,496 @@ button {
 }
 
 .app {
+  position: fixed;
+  inset: 0;
   width: 100%;
-  min-height: 100vh;
-  min-height: 100svh;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: center;
   padding:
-    max(28px, env(safe-area-inset-top))
-    22px
-    max(28px, env(safe-area-inset-bottom));
+    max(12px, env(safe-area-inset-top))
+    clamp(14px, 3vw, 36px)
+    max(12px, env(safe-area-inset-bottom));
 }
 
-.container {
+.shell {
   width: 100%;
-  max-width: 620px;
+  max-width: 960px;
+  height: 100%;
+  max-height: 900px;
+  min-height: 0;
   margin: auto;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(7px, 1.25svh, 13px);
 }
 
-/* HEADER */
+/* MASTHEAD */
 
-.header {
+.masthead {
+  flex: none;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 55px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 10px;
 }
 
-.brand {
-  font-size: 14px;
-  font-weight: 650;
-  letter-spacing: -0.3px;
-}
-
-.status {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  color: var(--muted);
-  font-size: 11px;
-  letter-spacing: 1.2px;
+.logo {
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: -0.4px;
   text-transform: uppercase;
 }
 
-.status-dot {
+.logo span {
+  color: var(--yellow);
+}
+
+.masthead-right {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 9px;
+  color: var(--muted);
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+}
+
+.live-dot {
   width: 7px;
   height: 7px;
+  background: var(--red);
   border-radius: 50%;
-  background: var(--accent);
-  box-shadow: 0 0 9px rgba(211,244,119,.45);
-  animation: pulse 2s infinite;
+  animation: pulse 1.8s infinite;
 }
 
 @keyframes pulse {
-  50% { opacity: .4; }
+  50% { opacity: .35; }
+}
+
+/* HERO */
+
+.hero {
+  flex: none;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.kicker {
+  color: var(--yellow);
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.heading {
+  font-size: clamp(36px, 6.8vw, 64px);
+  line-height: .94;
+  font-weight: 900;
+  letter-spacing: -3.8px;
+}
+
+.heading span {
+  color: var(--black);
+  background: var(--yellow);
+  padding: 0 5px 2px;
+  display: inline-block;
+}
+
+.hero-aside {
+  max-width: 145px;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.55;
+  text-align: right;
+  padding-bottom: 3px;
 }
 
 /* COUNTDOWN */
 
-.intro {
-  margin-bottom: 30px;
-}
-
-.eyebrow {
-  color: var(--muted);
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  margin-bottom: 15px;
-}
-
-.heading {
-  font-size: clamp(36px, 7vw, 54px);
-  font-weight: 650;
-  letter-spacing: -2.8px;
-  line-height: 1.05;
-}
-
-.subtitle {
-  margin-top: 12px;
-  color: var(--muted);
-  font-size: 14px;
-  line-height: 1.6;
-}
-
 .timer {
+  flex: none;
   display: grid;
-  grid-template-columns: 1.25fr 1fr 1fr 1fr;
-  gap: 10px;
-  margin-bottom: 27px;
+  grid-template-columns: 1.3fr 1fr 1fr 1fr;
+  border-top: 2px solid var(--white);
+  border-bottom: 1px solid var(--line);
 }
 
-.time-box {
+.time-cell {
   min-width: 0;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 20px 12px;
-  text-align: center;
+  padding: clamp(9px, 1.8svh, 17px) 8px;
+  border-right: 1px solid var(--line);
+}
+
+.time-cell:last-child {
+  border-right: none;
 }
 
 .time-number {
-  font-size: clamp(25px, 5vw, 42px);
-  font-weight: 600;
+  font-size: clamp(29px, 6vw, 57px);
+  font-weight: 800;
+  letter-spacing: -2.5px;
+  line-height: 1;
   font-variant-numeric: tabular-nums;
-  letter-spacing: -2px;
-  line-height: 1.1;
 }
 
 .time-label {
+  font-size: 9px;
   color: var(--muted);
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 1.3px;
-  margin-top: 9px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+  margin-top: 7px;
 }
 
 /* PROGRESS */
 
 .progress-section {
-  margin-bottom: 48px;
+  flex: none;
 }
 
-.progress-info {
+.progress-meta {
   display: flex;
   justify-content: space-between;
+  margin-bottom: 7px;
+  font-size: 9px;
   color: var(--muted);
-  font-size: 11px;
-  margin-bottom: 11px;
+  font-weight: 700;
+  letter-spacing: .8px;
+  text-transform: uppercase;
 }
 
 .progress-percent {
-  color: var(--accent);
+  color: var(--yellow);
   font-variant-numeric: tabular-nums;
 }
 
 .progress-track {
+  height: 4px;
   width: 100%;
-  height: 3px;
-  background: #25282c;
-  border-radius: 20px;
+  background: #303030;
   overflow: hidden;
 }
 
 .progress-fill {
   height: 100%;
   width: 0%;
-  background: var(--accent);
-  border-radius: 20px;
-  transition: width .5s linear;
+  background: var(--yellow);
+  transition: width .4s linear;
 }
 
 /* STATISTICS */
 
-.section-header {
+.stats-section {
+  flex: none;
+}
+
+.section-heading {
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  gap: 12px;
-  margin-bottom: 16px;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
 }
 
 .section-title {
-  font-size: 14px;
-  font-weight: 600;
-  letter-spacing: -.2px;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 1.1px;
+  text-transform: uppercase;
 }
 
 .section-note {
   color: var(--muted);
-  font-size: 11px;
+  font-size: 8px;
+  letter-spacing: .7px;
+  font-weight: 700;
+  text-transform: uppercase;
 }
 
 .stats-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+  height: clamp(116px, 20vh, 158px);
 }
 
 .stat-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 17px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-top: 2px solid #4a4a4a;
   min-width: 0;
-  transition: border-color .2s;
+  padding: clamp(7px, 1.2svh, 12px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
 }
 
-.stat-card[open] {
-  border-color: #505b3d;
+.stat-card:nth-child(2n) {
+  border-top-color: var(--yellow);
 }
 
-.stat-card summary {
-  list-style: none;
-  cursor: pointer;
-}
-
-.stat-card summary::-webkit-details-marker {
-  display: none;
+.stat-card:nth-child(3n) {
+  border-top-color: var(--red);
 }
 
 .stat-top {
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  margin-bottom: 15px;
+  justify-content: space-between;
 }
 
 .stat-icon {
-  color: var(--accent);
-  font-size: 17px;
+  width: 18px;
+  height: 18px;
+  color: var(--yellow);
+  flex: none;
 }
 
-.stat-expand {
-  color: var(--muted);
-  font-size: 12px;
-  transition: transform .2s;
-}
-
-.stat-card[open] .stat-expand {
-  transform: rotate(45deg);
+.stat-icon svg {
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .stat-value {
-  font-size: clamp(21px, 4vw, 27px);
-  font-weight: 600;
+  font-size: clamp(17px, 2.7vw, 25px);
+  font-weight: 900;
   letter-spacing: -1px;
+  line-height: 1;
   font-variant-numeric: tabular-nums;
   overflow-wrap: anywhere;
 }
 
 .stat-label {
+  font-size: 8px;
   color: var(--muted);
-  font-size: 11px;
-  margin-top: 6px;
-  letter-spacing: .2px;
-}
-
-.stat-description {
-  border-top: 1px solid var(--border);
-  padding-top: 12px;
-  margin-top: 14px;
-  color: var(--muted);
-  font-size: 11px;
-  line-height: 1.7;
-}
-
-/* RANDOM FACT */
-
-.fact-box {
-  margin-top: 15px;
-  padding: 19px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  background: #111315;
-}
-
-.fact-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 13px;
-}
-
-.fact-heading {
-  color: var(--accent);
-  font-size: 10px;
-  font-weight: 650;
-  letter-spacing: 1.5px;
+  font-weight: 800;
+  letter-spacing: .8px;
   text-transform: uppercase;
+  margin-top: 4px;
+}
+
+/* FACTS */
+
+.facts-section {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  border-top: 2px solid var(--white);
+}
+
+.facts-heading {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 0;
+}
+
+.facts-title {
+  font-size: 12px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: .8px;
+}
+
+.facts-title span {
+  color: var(--yellow);
+}
+
+.facts-actions {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.fact-count {
+  color: var(--muted);
+  font-size: 9px;
+  font-variant-numeric: tabular-nums;
 }
 
 .shuffle-button {
-  background: transparent;
-  color: var(--muted);
-  border: 1px solid var(--border);
-  border-radius: 7px;
+  border: none;
+  background: var(--red);
+  color: white;
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: .6px;
+  text-transform: uppercase;
   padding: 7px 10px;
-  font-size: 11px;
   cursor: pointer;
-  transition: .2s;
 }
 
 .shuffle-button:hover {
-  color: var(--accent);
-  border-color: var(--accent);
+  background: var(--yellow);
+  color: var(--black);
 }
 
 .shuffle-button:focus-visible,
-.stat-card summary:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 4px;
+.fact-row:focus-visible {
+  outline: 2px solid var(--yellow);
+  outline-offset: -2px;
 }
 
-.fact-text {
-  color: #d1d3ce;
-  font-size: 13px;
-  line-height: 1.7;
-  min-height: 44px;
+/* ONLY THIS AREA SCROLLS */
+
+.facts-list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background: #111;
+  border: 1px solid var(--line);
+  border-bottom: 3px solid var(--yellow);
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: var(--yellow) #242424;
+  touch-action: pan-y;
+}
+
+.facts-list::-webkit-scrollbar {
+  width: 5px;
+}
+
+.facts-list::-webkit-scrollbar-track {
+  background: #242424;
+}
+
+.facts-list::-webkit-scrollbar-thumb {
+  background: var(--yellow);
+}
+
+.fact-row {
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr);
+  gap: 9px;
+  width: 100%;
+  border: none;
+  border-bottom: 1px solid #292929;
+  background: transparent;
+  text-align: left;
+  color: var(--white);
+  padding: 9px 11px;
+  cursor: pointer;
+  transition: background .15s;
+}
+
+.fact-row:hover {
+  background: #202020;
+}
+
+.fact-row.selected {
+  background: #242216;
+}
+
+.fact-index {
+  color: var(--yellow);
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: .5px;
+  padding-top: 2px;
+  font-variant-numeric: tabular-nums;
+}
+
+.fact-copy {
+  font-size: 11px;
+  line-height: 1.45;
+  color: #e2e1dc;
+}
+
+.fact-row.selected .fact-copy {
+  color: white;
 }
 
 /* FOOTER */
 
 .footer {
-  margin-top: 35px;
-  padding-top: 20px;
-  border-top: 1px solid var(--border);
+  flex: none;
+  border-top: 1px solid var(--line);
+  padding-top: 8px;
   display: flex;
   justify-content: space-between;
-  gap: 12px;
+  gap: 8px;
   color: var(--muted);
-  font-size: 10px;
-  letter-spacing: .4px;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.footer strong {
+  color: var(--red);
 }
 
 /* END SCREEN */
 
 .finished {
-  text-align: center;
-  animation: appear 1.2s ease;
+  width: 100%;
+  max-width: 650px;
+  text-align: left;
+  border-top: 5px solid var(--yellow);
+  padding-top: 24px;
+  animation: appear .9s ease;
 }
 
-.finished-icon {
-  font-size: 34px;
-  margin-bottom: 24px;
+.finished-mark {
+  width: 44px;
+  height: 44px;
+  margin-bottom: 20px;
+  color: var(--yellow);
+}
+
+.finished-mark svg {
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .finished h1 {
-  font-size: clamp(35px, 8vw, 55px);
-  letter-spacing: -2.5px;
-  font-weight: 650;
+  font-size: clamp(40px, 9vw, 70px);
+  font-weight: 900;
+  letter-spacing: -3px;
+}
+
+.finished h1 span {
+  background: var(--yellow);
+  color: var(--black);
+  padding: 0 5px;
 }
 
 .finished p {
+  margin-top: 15px;
   color: var(--muted);
-  font-size: 14px;
-  margin-top: 14px;
+  font-size: 13px;
 }
 
 @keyframes appear {
   from {
     opacity: 0;
-    transform: translateY(12px);
+    transform: translateY(10px);
   }
   to {
     opacity: 1;
@@ -402,74 +548,136 @@ button {
   }
 }
 
-/* RESPONSIVE */
+/* RESPONSIVE WIDTH */
 
 @media (max-width: 480px) {
-  .app {
-    padding-left: 17px;
-    padding-right: 17px;
-  }
-
-  .header {
-    margin-bottom: 42px;
+  .hero-aside {
+    max-width: 105px;
+    font-size: 9px;
   }
 
   .heading {
-    letter-spacing: -2px;
-  }
-
-  .timer {
-    gap: 6px;
-  }
-
-  .time-box {
-    padding: 17px 5px;
-    border-radius: 12px;
+    font-size: clamp(35px, 10vw, 47px);
+    letter-spacing: -2.5px;
   }
 
   .time-number {
-    font-size: clamp(23px, 7vw, 32px);
-    letter-spacing: -1.5px;
+    font-size: clamp(27px, 7vw, 36px);
+    letter-spacing: -1.7px;
   }
 
-  .time-label {
-    font-size: 9px;
-    letter-spacing: .7px;
-  }
-
-  .progress-section {
-    margin-bottom: 38px;
-  }
-
-  .stats-grid {
-    gap: 8px;
-  }
-
-  .stat-card {
-    padding: 14px;
-    border-radius: 12px;
-  }
-
-  .stat-value {
-    font-size: clamp(19px, 5vw, 24px);
-  }
-
-  .footer {
-    flex-wrap: wrap;
-  }
-}
-
-@media (max-width: 340px) {
-  .time-number {
-    font-size: 21px;
+  .time-cell {
+    padding: 11px 5px;
   }
 
   .time-label {
     font-size: 8px;
+    letter-spacing: .7px;
+  }
+
+  .stat-card {
+    padding: 8px;
+  }
+
+  .stat-value {
+    font-size: clamp(16px, 5vw, 21px);
+  }
+
+  .stat-label {
+    font-size: 7px;
+    letter-spacing: .45px;
+  }
+}
+
+/* SHORT SCREENS */
+
+@media (max-height: 650px) {
+  .shell {
+    gap: 6px;
+  }
+
+  .masthead {
+    padding-bottom: 6px;
+  }
+
+  .heading {
+    font-size: clamp(32px, 5vw, 43px);
+  }
+
+  .kicker {
+    margin-bottom: 5px;
+  }
+
+  .time-cell {
+    padding-top: 8px;
+    padding-bottom: 8px;
   }
 
   .stats-grid {
-    grid-template-columns: 1fr;
+    height: 110px;
+  }
+
+  .facts-heading {
+    padding: 5px 0;
+  }
+
+  .footer {
+    padding-top: 5px;
+  }
+}
+
+@media (max-height: 520px) {
+  .app {
+    padding-top: 5px;
+    padding-bottom: 5px;
+  }
+
+  .shell {
+    gap: 5px;
+  }
+
+  .hero-aside,
+  .footer {
+    display: none;
+  }
+
+  .kicker {
+    font-size: 8px;
+    margin-bottom: 4px;
+  }
+
+  .heading {
+    font-size: 33px;
+  }
+
+  .time-cell {
+    padding: 6px;
+  }
+
+  .time-number {
+    font-size: 27px;
+  }
+
+  .time-label {
+    margin-top: 4px;
+  }
+
+  .stats-grid {
+    height: 96px;
+    gap: 5px;
+  }
+
+  .stat-card {
+    padding: 5px 8px;
+  }
+
+  .stat-icon {
+    width: 14px;
+    height: 14px;
+  }
+
+  .facts-heading {
+    padding: 4px 0;
   }
 }
 
@@ -484,245 +692,222 @@ button {
 
 <body>
 
-<main class="app" id="app">
-<div class="container">
+<div class="app" id="app">
 
-  <header class="header">
-    <div class="brand">Countdown.</div>
+<main class="shell">
 
-    <div class="status">
-      <span class="status-dot"></span>
-      Live
+  <header class="masthead">
+    <div class="logo">THE WAIT<span>.</span></div>
+
+    <div class="masthead-right">
+      <span class="live-dot"></span>
+      LIVE COUNTDOWN
     </div>
   </header>
 
-  <section class="intro">
-    <div class="eyebrow">A little closer, every second.</div>
+  <section class="hero">
+    <div>
+      <div class="kicker">A little closer, every second.</div>
+      <h1 class="heading">Until <span>then.</span></h1>
+    </div>
 
-    <h1 class="heading">Until then.</h1>
-
-    <p class="subtitle">
+    <div class="hero-aside">
       Some things are worth waiting for.
-    </p>
+      Every second brings you closer.
+    </div>
   </section>
 
-  <section class="timer" aria-label="Time remaining" aria-live="off">
+  <section class="timer" aria-label="Time remaining">
 
-    <div class="time-box">
+    <div class="time-cell">
       <div class="time-number" id="days">000</div>
       <div class="time-label">DAYS</div>
     </div>
 
-    <div class="time-box">
+    <div class="time-cell">
       <div class="time-number" id="hours">00</div>
       <div class="time-label">HOURS</div>
     </div>
 
-    <div class="time-box">
+    <div class="time-cell">
       <div class="time-number" id="minutes">00</div>
-      <div class="time-label">MINS</div>
+      <div class="time-label">MINUTES</div>
     </div>
 
-    <div class="time-box">
+    <div class="time-cell">
       <div class="time-number" id="seconds">00</div>
-      <div class="time-label">SECS</div>
+      <div class="time-label">SECONDS</div>
     </div>
 
   </section>
 
   <section class="progress-section">
 
-    <div class="progress-info">
+    <div class="progress-meta">
       <span>Time elapsed</span>
       <span class="progress-percent" id="percentage">0.00%</span>
     </div>
 
     <div
       class="progress-track"
+      id="progressTrack"
       role="progressbar"
       aria-label="Countdown progress"
       aria-valuemin="0"
       aria-valuemax="100"
       aria-valuenow="0"
-      id="progressTrack"
     >
       <div class="progress-fill" id="progress"></div>
     </div>
 
   </section>
 
-  <section>
+  <section class="stats-section">
 
-    <div class="section-header">
-      <div class="section-title">While you wait...</div>
-      <div class="section-note">Estimated statistics</div>
+    <div class="section-heading">
+      <div class="section-title">Meanwhile, in numbers.</div>
+      <div class="section-note">ESTIMATED FIGURES</div>
     </div>
 
     <div class="stats-grid">
 
-      <details class="stat-card">
-        <summary>
-          <div class="stat-top">
-            <span class="stat-icon">♥</span>
-            <span class="stat-expand">+</span>
-          </div>
+      <article class="stat-card">
+        <div class="stat-top">
+          <span class="stat-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20.8 8.7c0 5.5-8.8 11-8.8 11s-8.8-5.5-8.8-11A4.7 4.7 0 0 1 12 6.1a4.7 4.7 0 0 1 8.8 2.6Z"/>
+            </svg>
+          </span>
+        </div>
+        <div>
           <div class="stat-value" id="heartbeats">0</div>
           <div class="stat-label">Heartbeats</div>
-        </summary>
-        <div class="stat-description">
-          Based on an estimated average of 72 heartbeats
-          per minute. Your actual heart rate varies.
         </div>
-      </details>
+      </article>
 
-      <details class="stat-card">
-        <summary>
-          <div class="stat-top">
-            <span class="stat-icon">↗</span>
-            <span class="stat-expand">+</span>
-          </div>
+      <article class="stat-card">
+        <div class="stat-top">
+          <span class="stat-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 3v8"/>
+              <path d="M12 11c-1.5-3.5-7-4-8-1-1.5 4 1 8 6 9"/>
+              <path d="M12 11c1.5-3.5 7-4 8-1 1.5 4-1 8-6 9"/>
+              <path d="M12 11v9"/>
+            </svg>
+          </span>
+        </div>
+        <div>
           <div class="stat-value" id="breaths">0</div>
-          <div class="stat-label">Breaths taken</div>
-        </summary>
-        <div class="stat-description">
-          Based on approximately 16 breaths per minute.
-          A resting adult's actual breathing rate varies.
+          <div class="stat-label">Breaths</div>
         </div>
-      </details>
+      </article>
 
-      <details class="stat-card">
-        <summary>
-          <div class="stat-top">
-            <span class="stat-icon">◉</span>
-            <span class="stat-expand">+</span>
-          </div>
-          <div class="stat-value" id="blinks">0</div>
-          <div class="stat-label">Times you blink</div>
-        </summary>
-        <div class="stat-description">
-          Estimated at 15 blinks per minute during
-          16 waking hours per day.
+      <article class="stat-card">
+        <div class="stat-top">
+          <span class="stat-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 18h18"/>
+              <path d="M5 18V8l7-4 7 4v10"/>
+              <path d="M9 18v-5h6v5"/>
+              <path d="M9 9h.01M15 9h.01"/>
+            </svg>
+          </span>
         </div>
-      </details>
-
-      <details class="stat-card">
-        <summary>
-          <div class="stat-top">
-            <span class="stat-icon">☾</span>
-            <span class="stat-expand">+</span>
-          </div>
+        <div>
           <div class="stat-value" id="sleep">0</div>
-          <div class="stat-label">Hours asleep</div>
-        </summary>
-        <div class="stat-description">
-          Assuming approximately 8 hours of sleep
-          every 24 hours.
+          <div class="stat-label">Hours of sleep</div>
         </div>
-      </details>
+      </article>
 
-      <details class="stat-card">
-        <summary>
-          <div class="stat-top">
-            <span class="stat-icon">✳</span>
-            <span class="stat-expand">+</span>
-          </div>
-          <div class="stat-value" id="words">0</div>
-          <div class="stat-label">Words spoken</div>
-        </summary>
-        <div class="stat-description">
-          A playful estimate based on 16,000 words
-          per day. Actual speaking habits differ greatly.
+      <article class="stat-card">
+        <div class="stat-top">
+          <span class="stat-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="2"/>
+              <ellipse cx="12" cy="12" rx="10" ry="4.5" transform="rotate(-30 12 12)"/>
+              <circle cx="20.5" cy="5.5" r="1"/>
+            </svg>
+          </span>
         </div>
-      </details>
-
-      <details class="stat-card">
-        <summary>
-          <div class="stat-top">
-            <span class="stat-icon">↟</span>
-            <span class="stat-expand">+</span>
-          </div>
-          <div class="stat-value" id="steps">0</div>
-          <div class="stat-label">Steps taken</div>
-        </summary>
-        <div class="stat-description">
-          Based on an illustrative average of
-          5,000 steps per day.
-        </div>
-      </details>
-
-      <details class="stat-card">
-        <summary>
-          <div class="stat-top">
-            <span class="stat-icon">◎</span>
-            <span class="stat-expand">+</span>
-          </div>
+        <div>
           <div class="stat-value" id="distance">0</div>
           <div class="stat-label">Miles around the Sun</div>
-        </summary>
-        <div class="stat-description">
-          Earth travels around the Sun at roughly
-          66,000 miles per hour. This estimate uses
-          that speed for the remaining time.
         </div>
-      </details>
+      </article>
 
-      <details class="stat-card">
-        <summary>
-          <div class="stat-top">
-            <span class="stat-icon">☽</span>
-            <span class="stat-expand">+</span>
-          </div>
+      <article class="stat-card">
+        <div class="stat-top">
+          <span class="stat-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M19 15.5A8 8 0 0 1 8.5 5 8 8 0 1 0 19 15.5Z"/>
+              <path d="m17 4 .5 1.5L19 6l-1.5.5L17 8l-.5-1.5L15 6l1.5-.5Z"/>
+            </svg>
+          </span>
+        </div>
+        <div>
           <div class="stat-value" id="moons">0</div>
           <div class="stat-label">Lunar cycles</div>
-        </summary>
-        <div class="stat-description">
-          Estimated using an average lunar cycle
-          of approximately 29.53 days.
         </div>
-      </details>
+      </article>
+
+      <article class="stat-card">
+        <div class="stat-top">
+          <span class="stat-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="4" y="3" width="16" height="18" rx="1"/>
+              <path d="m10 8 5 4-5 4Z"/>
+              <path d="M4 7h16M4 17h16"/>
+            </svg>
+          </span>
+        </div>
+        <div>
+          <div class="stat-value" id="movies">0</div>
+          <div class="stat-label">90-min films</div>
+        </div>
+      </article>
 
     </div>
 
   </section>
 
-  <section class="fact-box">
+  <section class="facts-section">
 
-    <div class="fact-header">
-      <div class="fact-heading">Something to think about</div>
+    <div class="facts-heading">
+      <div class="facts-title">The waiting room<span>.</span></div>
 
-      <button
-        class="shuffle-button"
-        type="button"
-        id="shuffle"
-      >
-        ↻ Surprise me
-      </button>
+      <div class="facts-actions">
+        <span class="fact-count" id="factCount">001 / 100</span>
+        <button class="shuffle-button" id="shuffle" type="button">
+          Surprise me ↗
+        </button>
+      </div>
     </div>
 
-    <p class="fact-text" id="fact" aria-live="polite">
-      The Earth travels around the Sun at approximately
-      66,000 miles per hour. You're moving much faster
-      than you probably feel.
-    </p>
+    <div
+      class="facts-list"
+      id="factsList"
+      aria-label="Scroll through 100 fun facts"
+      tabindex="0"
+    ></div>
 
   </section>
 
   <footer class="footer">
     <span>EVERY SECOND COUNTS.</span>
-    <span>TIME KEEPS MOVING.</span>
+    <strong>STAY CURIOUS.</strong>
   </footer>
 
-</div>
 </main>
+</div>
 
 <script>
 
 /* =========================================
-   COUNTDOWN CONFIGURATION
+   COUNTDOWN SETTINGS
 ========================================= */
 
-// February 3, 2028 at 4:00 PM Eastern Standard Time.
-// The target is intentionally never displayed in the interface.
+// February 3, 2028, at 4:00 PM Eastern Standard Time.
+// This target is intentionally not displayed on the page.
 
 const START = new Date(
   "2026-02-03T00:00:00-05:00"
@@ -734,23 +919,26 @@ const END = new Date(
 
 
 /* =========================================
-   ELEMENTS
+   HELPERS
 ========================================= */
 
-const el = id => document.getElementById(id);
+const $ = id => document.getElementById(id);
 
-const numberFormat = new Intl.NumberFormat("en-US", {
-  maximumFractionDigits: 0
+const compactNumber = new Intl.NumberFormat("en-US", {
+  notation: "compact",
+  maximumFractionDigits: 1
 });
 
-function formatNumber(value) {
-  return numberFormat.format(Math.max(0, Math.floor(value)));
+function formatted(value) {
+  return compactNumber.format(Math.max(0, Math.floor(value)));
 }
 
 
 /* =========================================
    COUNTDOWN
 ========================================= */
+
+let finished = false;
 
 function update() {
 
@@ -762,159 +950,385 @@ function update() {
   }
 
   const remaining = END - now;
-
   const totalSeconds = Math.floor(remaining / 1000);
 
   const days = Math.floor(totalSeconds / 86400);
-
   const hours = Math.floor((totalSeconds % 86400) / 3600);
-
   const minutes = Math.floor((totalSeconds % 3600) / 60);
-
   const seconds = totalSeconds % 60;
 
-  el("days").textContent = String(days).padStart(3, "0");
-
-  el("hours").textContent = String(hours).padStart(2, "0");
-
-  el("minutes").textContent = String(minutes).padStart(2, "0");
-
-  el("seconds").textContent = String(seconds).padStart(2, "0");
+  $("days").textContent = String(days).padStart(3, "0");
+  $("hours").textContent = String(hours).padStart(2, "0");
+  $("minutes").textContent = String(minutes).padStart(2, "0");
+  $("seconds").textContent = String(seconds).padStart(2, "0");
 
 
   /* PROGRESS */
 
-  const percentage = Math.min(
-    100,
-    Math.max(0, ((now - START) / (END - START)) * 100)
+  const percent = Math.max(
+    0,
+    Math.min(100, ((now - START) / (END - START)) * 100)
   );
 
-  el("percentage").textContent = percentage.toFixed(2) + "%";
+  $("percentage").textContent = percent.toFixed(2) + "%";
+  $("progress").style.width = percent + "%";
 
-  el("progress").style.width = percentage + "%";
-
-  el("progressTrack").setAttribute(
+  $("progressTrack").setAttribute(
     "aria-valuenow",
-    percentage.toFixed(2)
+    percent.toFixed(2)
   );
 
 
-  /* LIVE STATISTICS */
+  /* STATISTICS */
 
   const secondsRemaining = remaining / 1000;
-
+  const minutesRemaining = secondsRemaining / 60;
+  const hoursRemaining = secondsRemaining / 3600;
   const daysRemaining = secondsRemaining / 86400;
 
-  const minutesRemaining = secondsRemaining / 60;
+  // Estimated 72 heartbeats per minute.
+  $("heartbeats").textContent =
+    formatted(minutesRemaining * 72);
 
-  const hoursRemaining = secondsRemaining / 3600;
+  // Estimated 16 breaths per minute.
+  $("breaths").textContent =
+    formatted(minutesRemaining * 16);
 
+  // Assumed 8 hours of sleep each day.
+  $("sleep").textContent =
+    formatted(daysRemaining * 8);
 
-  // Estimated heartbeats: 72 per minute
-  el("heartbeats").textContent =
-    formatNumber(minutesRemaining * 72);
+  // Earth's approximate orbital speed: 66,600 mph.
+  $("distance").textContent =
+    formatted(hoursRemaining * 66600);
 
-
-  // Estimated breaths: 16 per minute
-  el("breaths").textContent =
-    formatNumber(minutesRemaining * 16);
-
-
-  // Estimated blinks: 15 per minute, awake 16 hours/day
-  el("blinks").textContent =
-    formatNumber(minutesRemaining * (2 / 3) * 15);
-
-
-  // Estimated sleep: 8 hours per day
-  el("sleep").textContent =
-    formatNumber(daysRemaining * 8);
-
-
-  // Estimated words spoken: 16,000 per day
-  el("words").textContent =
-    formatNumber(daysRemaining * 16000);
-
-
-  // Estimated steps: 5,000 per day
-  el("steps").textContent =
-    formatNumber(daysRemaining * 5000);
-
-
-  // Earth orbiting the Sun: approximately 66,000 mph
-  el("distance").textContent =
-    formatNumber(hoursRemaining * 66000);
-
-
-  // Average lunar cycle: 29.53 days
-  el("moons").textContent =
+  // Average lunar cycle: approximately 29.53 days.
+  $("moons").textContent =
     (daysRemaining / 29.53).toFixed(1);
+
+  // How many 90-minute films could fit into the remaining time.
+  $("movies").textContent =
+    formatted(hoursRemaining / 1.5);
 
 }
 
 
 /* =========================================
-   RANDOM FACT GENERATOR
+   100 FUN FACTS
 ========================================= */
 
 const facts = [
 
-  "The Earth travels around the Sun at approximately 66,000 miles per hour. You're moving much faster than you probably feel.",
+  // SPACE: 001–020
 
-  "Your heart can beat around 100,000 times in a single day. That's a remarkable amount of work happening without you thinking about it.",
+  "Sunlight takes approximately 8 minutes and 20 seconds to travel from the Sun to Earth.",
 
-  "The average person spends roughly one-third of their life asleep. Eight hours a day adds up surprisingly quickly.",
+  "A day on Venus is longer than its year. Venus rotates incredibly slowly.",
 
-  "The Earth rotates at approximately 1,000 miles per hour at the equator. Even sitting completely still, you're moving.",
+  "Saturn has an average density lower than water. In a sufficiently enormous ocean, it would theoretically float.",
 
-  "A typical adult breathes approximately 12–20 times per minute while resting. Every breath happens without you needing to remember.",
+  "Neptune was discovered after astronomers used mathematical predictions to locate it.",
 
-  "The Moon takes approximately 29.53 days to complete one cycle of phases. Time has its own rhythms, even beyond Earth.",
+  "Uranus rotates almost entirely on its side, giving it some of the most extreme seasons in the Solar System.",
 
-  "At an average of 72 beats per minute, your heart beats more than 100,000 times every day.",
+  "The Moon moves approximately 3.8 centimeters farther away from Earth every year.",
 
-  "Earth travels approximately 584 million miles around the Sun during one complete orbit.",
+  "The Moon always shows Earth nearly the same face because it is tidally locked.",
 
-  "You blink thousands of times every day. Most of those moments pass without you noticing.",
+  "Sunsets on Mars can appear blue near the Sun because of the way its dusty atmosphere scatters light.",
 
-  "The Sun itself orbits the center of the Milky Way at hundreds of thousands of miles per hour.",
+  "Jupiter's Great Red Spot is a gigantic storm that has been observed for centuries.",
 
-  "A year on Earth is approximately 365.24 days. Even our calendar has to account for the extra fraction.",
+  "The International Space Station circles Earth roughly every 90 minutes.",
 
-  "Time doesn't stop for anyone. But sometimes, waiting makes every second feel a little more meaningful."
+  "Auroras form when charged particles interact with gases in Earth's atmosphere.",
+
+  "Sound cannot travel through the vacuum of space because there is no air or other medium to carry it.",
+
+  "One sunrise-to-sunrise day on Mercury lasts about 176 Earth days.",
+
+  "A solar eclipse can only happen during a new Moon, when the Moon passes between Earth and the Sun.",
+
+  "The Moon experiences moonquakes, similar in concept to earthquakes.",
+
+  "Earth's orbit around the Sun is slightly elliptical, rather than a perfect circle.",
+
+  "The Sun contains approximately 99.8 percent of the mass of the entire Solar System.",
+
+  "At the center of the Milky Way sits a supermassive black hole called Sagittarius A*.",
+
+  "A light-year measures distance, not time: it is how far light travels in one year.",
+
+  "Footprints on the Moon can remain for an extremely long time because there is no wind or rain to erase them.",
+
+
+  // EARTH AND SCIENCE: 021–040
+
+  "Antarctica is the largest desert on Earth. Deserts are defined by low precipitation, not temperature.",
+
+  "The Sahara is the world's largest hot desert.",
+
+  "The Pacific Ocean is larger than all of Earth's land area combined.",
+
+  "Lake Baikal in Siberia is the world's deepest freshwater lake.",
+
+  "Earth's atmosphere is made up of approximately 78 percent nitrogen.",
+
+  "Oceans cover roughly 71 percent of Earth's surface.",
+
+  "Earth is not a perfect sphere. It bulges slightly around the equator.",
+
+  "Earth's equatorial circumference is approximately 40,075 kilometers.",
+
+  "Earth's seasons are caused by the tilt of its axis, not by how close it is to the Sun.",
+
+  "Earth's core is made primarily of iron and nickel.",
+
+  "Lightning can heat the surrounding air to temperatures around 30,000 degrees Celsius.",
+
+  "Water expands as it freezes, which is why ice is less dense than liquid water.",
+
+  "Ice floats because its solid structure takes up more space than the same mass of liquid water.",
+
+  "The earthy smell after rain has a name: petrichor.",
+
+  "Rainbows are actually full circles. From the ground, we usually see only the upper half.",
+
+  "Snowflakes commonly form six-sided structures because of the molecular arrangement of frozen water.",
+
+  "Sound generally travels faster through water than through air.",
+
+  "Water boils at a lower temperature at high altitudes because atmospheric pressure is lower.",
+
+  "The Eiffel Tower can become slightly taller in hot weather because its metal expands.",
+
+  "A teaspoon of water contains roughly 1.7 × 10²³ water molecules.",
+
+
+  // ANIMALS: 041–060
+
+  "An octopus has three hearts and blue blood.",
+
+  "Wombats produce cube-shaped droppings.",
+
+  "Butterflies have taste receptors on their feet.",
+
+  "Hummingbirds are capable of flying backward.",
+
+  "Flamingos get their pink color from pigments called carotenoids in their food.",
+
+  "Giraffes have seven neck vertebrae, the same number as humans.",
+
+  "Polar bears have black skin beneath their thick fur.",
+
+  "Sharks existed millions of years before the first trees appeared.",
+
+  "Crows can recognize individual human faces and remember them.",
+
+  "Honeybees use a waggle dance to communicate the location of food.",
+
+  "Dolphins use distinctive signature whistles that function somewhat like individual names.",
+
+  "Bats are the only mammals capable of sustained powered flight.",
+
+  "Geckos can cling to surfaces using incredibly tiny structures on their feet.",
+
+  "Axolotls can regenerate lost limbs and repair several kinds of tissue.",
+
+  "Tardigrades can survive some extraordinary conditions, including extreme dehydration and radiation exposure.",
+
+  "Sea otters sometimes use rocks as tools to crack open shellfish.",
+
+  "Reindeer eyes change color between summer and winter, helping them adapt to seasonal light.",
+
+  "Some owls can rotate their heads up to approximately 270 degrees.",
+
+  "Elephants communicate using low-frequency rumbles, including sounds below the range of human hearing.",
+
+  "Male seahorses carry developing embryos in a specialized pouch.",
+
+
+  // NATURE: 061–080
+
+  "Leafcutter ants cultivate fungus for food. They are essentially farmers.",
+
+  "Monarch butterflies can migrate thousands of miles between seasonal habitats.",
+
+  "Arctic terns make one of the longest migrations of any animal, traveling between polar regions.",
+
+  "Wood frogs can survive being partially frozen during winter and recover when temperatures rise.",
+
+  "Fungi are more closely related to animals than they are to plants.",
+
+  "The mushrooms we see are usually the reproductive structures of a much larger fungal organism.",
+
+  "Bamboo is a type of grass, not a tree.",
+
+  "Giant sequoias have thick bark that helps protect them from fire.",
+
+  "Some bristlecone pines have lived for more than 4,800 years.",
+
+  "Lichens are partnerships between fungi and photosynthetic organisms such as algae or cyanobacteria.",
+
+  "Mangrove trees have specialized adaptations that allow them to survive in salty coastal environments.",
+
+  "Producing one gallon of maple syrup can require roughly 40 gallons of sap.",
+
+  "Young sunflowers track the Sun across the sky. Mature flower heads generally face east.",
+
+  "Tree rings can preserve clues about past growing conditions and climate.",
+
+  "Mosses do not have true roots like most familiar plants.",
+
+  "Venus flytraps use electrical signals and repeated touches of their trigger hairs to control their traps.",
+
+  "Some plants release airborne chemicals when attacked by insects, which can influence nearby organisms.",
+
+  "Certain seeds can remain dormant for years before conditions allow them to germinate.",
+
+  "Pando in Utah is a massive colony of genetically identical aspen stems connected through one root system.",
+
+  "Some pine cones are adapted to release their seeds when exposed to heat from a fire.",
+
+
+  // THE HUMAN BODY: 081–100
+
+  "The human brain contains approximately 86 billion neurons.",
+
+  "An adult human body is estimated to contain around 30 trillion human cells.",
+
+  "Most adults have 206 bones.",
+
+  "Babies are born with more bones than adults. Many gradually fuse as they grow.",
+
+  "The cornea, the clear front surface of the eye, has no blood vessels.",
+
+  "Brain tissue itself has no pain receptors, even though the structures around it can feel pain.",
+
+  "The left lung is slightly smaller than the right lung to make room for the heart.",
+
+  "The liver can regenerate a substantial amount of its tissue after part of it is removed.",
+
+  "Your bones are living tissue and constantly undergo a process of rebuilding and remodeling.",
+
+  "A typical red blood cell circulates for approximately 120 days before being replaced.",
+
+  "Mitochondria, the structures that help produce cellular energy, have their own DNA.",
+
+  "Your body produces millions of red blood cells every second.",
+
+  "Goosebumps happen when tiny muscles attached to hair follicles contract.",
+
+  "Your fingerprints begin developing before you are born.",
+
+  "Hair and nails are primarily made from a structural protein called keratin.",
+
+  "Your skin is the body's largest organ by surface area.",
+
+  "Tooth enamel is the hardest substance in the human body.",
+
+  "The inner ear is important not only for hearing but also for balance.",
+
+  "Your nostrils naturally alternate which one carries more airflow. This is called the nasal cycle.",
+
+  "Taste buds are continually renewed, with many replacing themselves roughly every one to two weeks."
 
 ];
 
-let lastFact = -1;
 
-function shuffleFact() {
+/* =========================================
+   BUILD THE SCROLLABLE FACTS LIST
+========================================= */
+
+const factsList = $("factsList");
+const factCount = $("factCount");
+
+let selectedFact = 0;
+const factButtons = [];
+
+function renderFacts() {
+
+  const fragment = document.createDocumentFragment();
+
+  facts.forEach((fact, index) => {
+
+    const button = document.createElement("button");
+
+    button.type = "button";
+    button.className = "fact-row";
+
+    button.innerHTML = `
+      <span class="fact-index">${String(index + 1).padStart(3, "0")}</span>
+      <span class="fact-copy"></span>
+    `;
+
+    button.querySelector(".fact-copy").textContent = fact;
+
+    button.addEventListener("click", () => {
+      selectFact(index, false);
+    });
+
+    factButtons.push(button);
+
+    fragment.appendChild(button);
+
+  });
+
+  factsList.replaceChildren(fragment);
+
+}
+
+function selectFact(index, scroll = true) {
+
+  selectedFact = index;
+
+  factButtons.forEach((button, i) => {
+    button.classList.toggle("selected", i === index);
+    button.setAttribute(
+      "aria-pressed",
+      i === index ? "true" : "false"
+    );
+  });
+
+  factCount.textContent =
+    String(index + 1).padStart(3, "0") +
+    " / " +
+    String(facts.length).padStart(3, "0");
+
+  if (scroll) {
+    factButtons[index].scrollIntoView({
+      behavior: "smooth",
+      block: "nearest"
+    });
+  }
+
+}
+
+
+/* =========================================
+   SURPRISE ME
+========================================= */
+
+function surpriseMe() {
+
+  if (facts.length <= 1) return;
 
   let next;
 
   do {
     next = Math.floor(Math.random() * facts.length);
-  } while (next === lastFact);
+  } while (next === selectedFact);
 
-  lastFact = next;
-
-  const factElement = el("fact");
-
-  factElement.style.opacity = 0;
-
-  setTimeout(() => {
-    factElement.textContent = facts[next];
-    factElement.style.opacity = 1;
-  }, 150);
+  selectFact(next, true);
 
 }
 
-el("shuffle").addEventListener("click", shuffleFact);
+$("shuffle").addEventListener("click", surpriseMe);
 
 
 /* =========================================
-   FINISH SCREEN
+   END SCREEN
 ========================================= */
-
-let finished = false;
 
 function finish() {
 
@@ -922,21 +1336,40 @@ function finish() {
 
   finished = true;
 
-  el("app").innerHTML = `
-    <div class="container finished">
-      <div class="finished-icon">📞</div>
-      <h1>Call today?</h1>
-      <p>Some things are worth waiting for.</p>
-    </div>
+  $("app").innerHTML = `
+    <main style="
+      width:100%;
+      height:100%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:24px;
+    ">
+      <div class="finished">
+
+        <div class="finished-mark">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M7 3h3l2 5-3 2a16 16 0 0 0 5 5l2-3 5 2v3a2 2 0 0 1-2 2C10 19 5 14 5 5a2 2 0 0 1 2-2Z"/>
+          </svg>
+        </div>
+
+        <h1>Call <span>today?</span></h1>
+
+        <p>Some things are worth waiting for.</p>
+
+      </div>
+    </main>
   `;
 
 }
 
 
 /* =========================================
-   START
+   INITIALIZE
 ========================================= */
 
+renderFacts();
+selectFact(0, false);
 update();
 
 setInterval(update, 1000);
