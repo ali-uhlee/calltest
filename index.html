@@ -1,1655 +1,1180 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0b0b0b">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Countdown</title>
 
-<title>Until Then.</title>
+<link rel="manifest" href="manifest.json" />
+<link rel="apple-touch-icon" href="icon.png" />
+
+<meta name="theme-color" content="#08111f" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 
 <style>
+
+/* ========================================================= */
+/* ======================= ROOT ============================ */
+/* ========================================================= */
+
 :root {
-  --black: #0b0b0b;
-  --panel: #141414;
-  --white: #f5f4ef;
-  --muted: #999991;
-  --yellow: #ffd900;
-  --line: #343434;
+
+  --bg-1: #08111f;
+  --bg-2: #0d1b33;
+  --bg-3: #163866;
+
+  --glass: rgba(255,255,255,0.10);
+  --glass-strong: rgba(255,255,255,0.16);
+  --glass-border: rgba(255,255,255,0.14);
+
+  --text-main: rgba(255,255,255,0.96);
+  --text-soft: rgba(255,255,255,0.72);
+  --text-faint: rgba(255,255,255,0.52);
+
+  --accent-a: #6ad5ff;
+  --accent-b: #7b9dff;
+  --accent-c: #9fbcff;
+
+  --shadow-large:
+    0 20px 40px rgba(0,0,0,0.35),
+    inset 0 1px 0 rgba(255,255,255,0.06);
+
+  --blur-main: blur(28px);
+
+  --radius-main: 34px;
+  --radius-card: 26px;
+
 }
+
+/* ========================================================= */
+/* ======================= GLOBAL ========================== */
+/* ========================================================= */
 
 * {
   box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+  -webkit-tap-highlight-color: transparent;
 }
 
 html {
   height: 100%;
-  color-scheme: dark;
 }
 
 body {
-  width: 100%;
-  height: 100%;
-  height: 100dvh;
-  overflow: hidden;
-  background: var(--black);
-  color: var(--white);
-  font-family: Arial, Helvetica, sans-serif;
-  -webkit-font-smoothing: antialiased;
+
+  margin: 0;
+  min-height: 100%;
+
+  font-family:
+    -apple-system,
+    BlinkMacSystemFont,
+    "SF Pro Display",
+    "SF Pro Text",
+    Inter,
+    system-ui,
+    sans-serif;
+
+  color: var(--text-main);
+
+  overflow-x: hidden;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  background:
+    radial-gradient(circle at top left, rgba(80,140,255,0.45), transparent 32%),
+    radial-gradient(circle at top right, rgba(0,200,255,0.28), transparent 24%),
+    radial-gradient(circle at bottom left, rgba(110,130,255,0.24), transparent 26%),
+    linear-gradient(160deg, var(--bg-1), var(--bg-2), var(--bg-3));
+
+  position: relative;
+
 }
 
-button {
-  font: inherit;
-}
+/* ========================================================= */
+/* =================== FLOATING ORBS ======================= */
+/* ========================================================= */
 
-.app {
+.orb {
+
   position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100vh;
-  height: 100svh;
-  overflow: hidden;
+  border-radius: 999px;
+  filter: blur(40px);
+  opacity: 0.45;
+  pointer-events: none;
+
+}
+
+.orb-a {
+
+  width: 240px;
+  height: 240px;
+
+  background: #2c6cff;
+
+  top: -40px;
+  left: -40px;
+
+  animation: driftA 18s ease-in-out infinite;
+
+}
+
+.orb-b {
+
+  width: 280px;
+  height: 280px;
+
+  background: #00b7ff;
+
+  bottom: -60px;
+  right: -60px;
+
+  animation: driftB 24s ease-in-out infinite;
+
+}
+
+.orb-c {
+
+  width: 180px;
+  height: 180px;
+
+  background: #7b8fff;
+
+  top: 50%;
+  left: 50%;
+
+  transform: translate(-50%, -50%);
+
+  animation: driftC 20s ease-in-out infinite;
+
+}
+
+@keyframes driftA {
+
+  0% {
+    transform: translate(0px, 0px);
+  }
+
+  50% {
+    transform: translate(50px, 20px);
+  }
+
+  100% {
+    transform: translate(0px, 0px);
+  }
+
+}
+
+@keyframes driftB {
+
+  0% {
+    transform: translate(0px, 0px);
+  }
+
+  50% {
+    transform: translate(-40px, -25px);
+  }
+
+  100% {
+    transform: translate(0px, 0px);
+  }
+
+}
+
+@keyframes driftC {
+
+  0% {
+    transform: translate(-50%, -50%) scale(1);
+  }
+
+  50% {
+    transform: translate(-50%, -52%) scale(1.08);
+  }
+
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+  }
+
+}
+
+/* ========================================================= */
+/* ===================== MAIN SHELL ======================== */
+/* ========================================================= */
+
+.app-shell {
+
+  width: min(92vw, 1100px);
+
+  padding-top: max(16px, env(safe-area-inset-top));
+  padding-bottom: max(20px, env(safe-area-inset-bottom));
+
+  min-height: 100dvh;
+
   display: flex;
   align-items: center;
   justify-content: center;
-  padding:
-    max(12px, env(safe-area-inset-top))
-    clamp(14px, 3vw, 36px)
-    max(12px, env(safe-area-inset-bottom));
+
+  position: relative;
+  z-index: 5;
+
 }
 
-.shell {
+/* ========================================================= */
+/* ===================== GLASS PANEL ======================= */
+/* ========================================================= */
+
+.glass-panel {
+
   width: 100%;
-  max-width: 960px;
-  height: 100%;
-  max-height: 900px;
-  min-height: 0;
-  margin: auto;
+
+  max-height: calc(100dvh - 40px);
+
+  overflow: hidden;
+
+  position: relative;
+
+  overflow: hidden;
+
+  border-radius: var(--radius-main);
+
+  background:
+    linear-gradient(
+      180deg,
+      rgba(255,255,255,0.15),
+      rgba(255,255,255,0.07)
+    );
+
+  backdrop-filter: var(--blur-main);
+  -webkit-backdrop-filter: var(--blur-main);
+
+  border: 1px solid var(--glass-border);
+
+  box-shadow: var(--shadow-large);
+
+  padding:
+    max(20px, env(safe-area-inset-top))
+    22px
+    max(18px, env(safe-area-inset-bottom))
+    22px;
+
+}
+
+.glass-panel::before {
+
+  content: "";
+
+  position: absolute;
+
+  inset: 0;
+
+  background:
+    linear-gradient(
+      120deg,
+      rgba(255,255,255,0.14),
+      transparent,
+      rgba(255,255,255,0.05)
+    );
+
+  pointer-events: none;
+
+}
+
+/* ========================================================= */
+/* ===================== HEADER ============================ */
+/* ========================================================= */
+
+.header {
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  margin-bottom: 16px;
+
+}
+
+.title-group {
   display: flex;
   flex-direction: column;
-  gap: clamp(7px, 1.25svh, 13px);
+  gap: 5px;
 }
 
-/* MASTHEAD */
+.main-title {
 
-.masthead {
-  flex: none;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  border-bottom: 1px solid var(--line);
-  padding-bottom: 10px;
-}
+  margin: 0;
 
-.logo {
-  font-size: 13px;
-  font-weight: 900;
-  letter-spacing: -.4px;
-  text-transform: uppercase;
-}
-
-.logo span {
-  color: var(--yellow);
-}
-
-.masthead-right {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  font-size: 9px;
-  color: var(--muted);
+  font-size: clamp(2rem, 7vw, 2.8rem);
   font-weight: 700;
-  letter-spacing: 1.4px;
-  text-transform: uppercase;
+
+  letter-spacing: -0.04em;
+
+}
+
+.subtitle {
+
+  color: var(--text-soft);
+
+  font-size: 0.95rem;
+
+}
+
+.live-pill {
+
+  padding: 10px 14px;
+
+  border-radius: 999px;
+
+  background: rgba(255,255,255,0.09);
+
+  border: 1px solid rgba(255,255,255,0.12);
+
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
 }
 
 .live-dot {
-  width: 7px;
-  height: 7px;
-  background: var(--yellow);
-  border-radius: 50%;
-  box-shadow: 0 0 8px #ffd90055;
-  animation: pulse 1.8s infinite;
+
+  width: 8px;
+  height: 8px;
+
+  border-radius: 999px;
+
+  background: #8fff8f;
+
+  box-shadow:
+    0 0 10px #8fff8f,
+    0 0 20px #8fff8f;
+
+  animation: pulseDot 2s infinite;
+
 }
 
-@keyframes pulse {
-  50% { opacity: .35; }
+@keyframes pulseDot {
+
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+
+  50% {
+    transform: scale(1.25);
+    opacity: 0.7;
+  }
+
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+
 }
 
-/* HERO */
+.live-text {
 
-.hero {
-  flex: none;
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 12px;
+  font-size: 0.82rem;
+  color: var(--text-soft);
+
 }
 
-.kicker {
-  color: var(--yellow);
-  font-size: 9px;
-  font-weight: 900;
-  letter-spacing: 1.8px;
-  text-transform: uppercase;
-  margin-bottom: 8px;
+/* ========================================================= */
+/* ===================== HERO CARD ========================= */
+/* ========================================================= */
+
+.hero-card {
+
+  position: relative;
+
+  border-radius: 30px;
+
+  background:
+    linear-gradient(
+      180deg,
+      rgba(255,255,255,0.13),
+      rgba(255,255,255,0.06)
+    );
+
+  border: 1px solid rgba(255,255,255,0.12);
+
+  padding: 20px;
+
+  overflow: hidden;
+
 }
 
-.heading {
-  font-size: clamp(36px, 6.8vw, 64px);
-  line-height: .94;
-  font-weight: 900;
-  letter-spacing: -3.8px;
+.hero-card::after {
+
+  content: "";
+
+  position: absolute;
+
+  inset: 0;
+
+  background:
+    radial-gradient(circle at top right, rgba(255,255,255,0.15), transparent 34%);
+
+  pointer-events: none;
+
 }
 
-.heading span {
-  color: var(--black);
-  background: var(--yellow);
-  padding: 0 5px 2px;
-  display: inline-block;
-}
+.progress-top {
 
-.hero-aside {
-  max-width: 145px;
-  color: var(--muted);
-  font-size: 10px;
-  line-height: 1.55;
-  text-align: right;
-  padding-bottom: 3px;
-}
-
-/* COUNTDOWN */
-
-.timer {
-  flex: none;
-  display: grid;
-  grid-template-columns: 1.3fr 1fr 1fr 1fr;
-  border-top: 2px solid var(--white);
-  border-bottom: 1px solid var(--line);
-}
-
-.time-cell {
-  min-width: 0;
-  padding: clamp(9px, 1.8svh, 17px) 8px;
-  border-right: 1px solid var(--line);
-}
-
-.time-cell:last-child {
-  border-right: none;
-}
-
-.time-number {
-  font-size: clamp(29px, 6vw, 57px);
-  font-weight: 800;
-  letter-spacing: -2.5px;
-  line-height: 1;
-  font-variant-numeric: tabular-nums;
-}
-
-.time-label {
-  font-size: 9px;
-  color: var(--muted);
-  font-weight: 800;
-  letter-spacing: 1.2px;
-  margin-top: 7px;
-}
-
-/* PROGRESS */
-
-.progress-section {
-  flex: none;
-}
-
-.progress-meta {
   display: flex;
   justify-content: space-between;
-  margin-bottom: 7px;
-  font-size: 9px;
-  color: var(--muted);
+  align-items: center;
+
+  margin-bottom: 16px;
+
+}
+
+.progress-label {
+
+  font-size: 0.92rem;
+  color: var(--text-soft);
+
+}
+
+.progress-value {
+
+  font-size: 1.05rem;
   font-weight: 700;
-  letter-spacing: .8px;
-  text-transform: uppercase;
+
 }
 
-.progress-percent {
-  color: var(--yellow);
-  font-variant-numeric: tabular-nums;
-}
+/* ========================================================= */
+/* =================== PROGRESS TRACK ====================== */
+/* ========================================================= */
 
 .progress-track {
-  height: 4px;
+
   width: 100%;
-  background: #303030;
+  height: 18px;
+
+  border-radius: 999px;
+
   overflow: hidden;
+
+  background: rgba(255,255,255,0.08);
+
+  position: relative;
+
+  margin-bottom: 14px;
+
+}
+
+.progress-track::before {
+
+  content: "";
+
+  position: absolute;
+  inset: 0;
+
+  background:
+    linear-gradient(
+      180deg,
+      rgba(255,255,255,0.06),
+      transparent
+    );
+
 }
 
 .progress-fill {
+
   height: 100%;
+
   width: 0%;
-  background: var(--yellow);
-  transition: width .4s linear;
+
+  border-radius: 999px;
+
+  background:
+    linear-gradient(
+      90deg,
+      #7be7ff,
+      #83b7ff,
+      #8f8dff
+    );
+
+  position: relative;
+
+  overflow: hidden;
+
+  transition: width 0.12s linear;
+
 }
 
-/* STATISTICS */
+.progress-fill::after {
 
-.stats-section {
-  flex: none;
+  content: "";
+
+  position: absolute;
+
+  inset: 0;
+
+  background:
+    linear-gradient(
+      120deg,
+      transparent,
+      rgba(255,255,255,0.45),
+      transparent
+    );
+
+  animation: shimmer 3s linear infinite;
+
 }
 
-.section-heading {
+@keyframes shimmer {
+
+  0% {
+    transform: translateX(-100%);
+  }
+
+  100% {
+    transform: translateX(100%);
+  }
+
+}
+
+/* ========================================================= */
+/* ======================= META ============================ */
+/* ========================================================= */
+
+.meta-row {
+
   display: flex;
-  align-items: center;
   justify-content: space-between;
-  gap: 8px;
-  margin-bottom: 8px;
+  align-items: center;
+
+  gap: 14px;
+
+  color: var(--text-soft);
+
+  font-size: 0.84rem;
+
 }
 
-.section-title {
-  font-size: 11px;
-  font-weight: 900;
-  letter-spacing: 1.1px;
-  text-transform: uppercase;
+.meta-block {
+
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+
 }
 
-.section-note {
-  color: var(--muted);
-  font-size: 8px;
-  letter-spacing: .7px;
-  font-weight: 700;
-  text-transform: uppercase;
+.meta-value {
+
+  color: white;
+  font-weight: 600;
+
 }
 
-.stats-grid {
+/* ========================================================= */
+/* ======================= GRID ============================ */
+/* ========================================================= */
+
+.grid {
+
+  margin-top: 18px;
+
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  grid-template-rows: repeat(2, minmax(0, 1fr));
-  gap: 7px;
-  height: clamp(116px, 20vh, 158px);
+
+  grid-template-columns: repeat(2, 1fr);
+
+  gap: 14px;
+
 }
 
-.stat-card {
-  background: var(--panel);
-  border: 1px solid var(--line);
+/* ========================================================= */
+/* ====================== TIME CARD ======================== */
+/* ========================================================= */
 
-  /* All statistic borders use the same color. */
-  border-top: 2px solid var(--yellow);
+.time-card {
 
   min-width: 0;
-  padding: clamp(7px, 1.2svh, 12px);
+
+  position: relative;
+
+  overflow: hidden;
+
+  border-radius: var(--radius-card);
+
+  background:
+    linear-gradient(
+      180deg,
+      rgba(255,255,255,0.12),
+      rgba(255,255,255,0.05)
+    );
+
+  border: 1px solid rgba(255,255,255,0.11);
+
+  padding: 14px 14px;
+
+  min-height: 92px;
+
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  overflow: hidden;
+  justify-content: center;
+
+  transition:
+    transform 0.3s ease,
+    background 0.3s ease,
+    border 0.3s ease;
+
 }
 
-.stat-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+.time-card:active {
+
+  transform: scale(0.98);
+
 }
 
-.stat-icon {
-  width: 18px;
-  height: 18px;
-  color: var(--yellow);
-  flex: none;
+.time-card::before {
+
+  content: "";
+
+  position: absolute;
+
+  inset: 0;
+
+  background:
+    radial-gradient(circle at top left, rgba(255,255,255,0.16), transparent 40%);
+
+  pointer-events: none;
+
 }
 
-.stat-icon svg {
-  width: 100%;
-  height: 100%;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.7;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
+.time-value {
 
-.stat-value {
-  font-size: clamp(9px, 2.3vw, 22px);
-  font-weight: 900;
-  letter-spacing: -.7px;
+  font-size: clamp(1.5rem, 5vw, 2.5rem);
+
+  font-weight: 700;
+
+  letter-spacing: -0.05em;
+
   line-height: 1;
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
+
+  margin-bottom: 10px;
+
 }
 
-.stat-label {
-  font-size: 8px;
-  color: var(--muted);
-  font-weight: 800;
-  letter-spacing: .8px;
-  text-transform: uppercase;
-  margin-top: 4px;
+.time-label {
+
+  font-size: 0.78rem;
+
+  letter-spacing: 0.16em;
+
+  color: var(--text-soft);
+
 }
 
-/* FACTS */
-
-.facts-section {
-  flex: 1;
-  min-height: 0;
-  display: flex;
-  flex-direction: column;
-  border-top: 2px solid var(--white);
-}
-
-.facts-heading {
-  flex: none;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  padding: 8px 0;
-}
-
-.facts-title {
-  font-size: 12px;
-  font-weight: 900;
-  text-transform: uppercase;
-  letter-spacing: .8px;
-}
-
-.facts-title span {
-  color: var(--yellow);
-}
-
-.facts-actions {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-}
-
-/* ONE FACT AT A TIME */
-
-.fact-display {
-  flex: 1;
-  min-height: 0;
-  background: var(--panel);
-  border: 1px solid var(--line);
-  border-bottom: 3px solid var(--yellow);
-  padding: clamp(15px, 3vw, 28px);
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  overflow: hidden;
-}
-
-.fact-content {
-  animation: factReveal .35s ease;
-}
-
-@keyframes factReveal {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.fact-category {
-  color: var(--yellow);
-  font-size: 9px;
-  font-weight: 900;
-  letter-spacing: 1.6px;
-  text-transform: uppercase;
-  margin-bottom: 14px;
-}
-
-.fact-text {
-  color: var(--white);
-  font-size: clamp(13px, 1.7vw, 18px);
-  line-height: 1.65;
-  font-weight: 500;
-  max-width: 650px;
-}
-
-.fact-controls {
-  flex: none;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  padding-top: 9px;
-}
-
-.fact-nav {
-  display: flex;
-  gap: 6px;
-}
-
-.icon-button {
-  width: 34px;
-  height: 32px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid var(--line);
-  background: var(--panel);
-  color: var(--white);
-  cursor: pointer;
-  transition: background .2s, color .2s;
-}
-
-.icon-button:hover {
-  background: var(--yellow);
-  color: var(--black);
-}
-
-.icon-button svg {
-  height: 15px;
-  width: 15px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.shuffle-button {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  border: none;
-  background: var(--yellow);
-  color: var(--black);
-  font-size: 9px;
-  font-weight: 900;
-  letter-spacing: .6px;
-  text-transform: uppercase;
-  padding: 9px 12px;
-  cursor: pointer;
-  transition: background .2s;
-}
-
-.shuffle-button:hover {
-  background: var(--white);
-}
-
-.shuffle-button svg {
-  width: 14px;
-  height: 14px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.icon-button:focus-visible,
-.shuffle-button:focus-visible {
-  outline: 2px solid var(--yellow);
-  outline-offset: 3px;
-}
-
-/* FOOTER */
+/* ========================================================= */
+/* ======================= FOOTER ========================== */
+/* ========================================================= */
 
 .footer {
-  flex: none;
-  border-top: 1px solid var(--line);
-  padding-top: 8px;
+
+  margin-top: 22px;
+
   display: flex;
-  justify-content: space-between;
-  gap: 8px;
-  color: var(--muted);
-  font-size: 8px;
+  justify-content: center;
+
+}
+
+.footer-pill {
+
+  padding: 12px 16px;
+
+  border-radius: 999px;
+
+  background: rgba(255,255,255,0.07);
+
+  border: 1px solid rgba(255,255,255,0.1);
+
+  font-size: 0.84rem;
+
+  color: var(--text-soft);
+
+}
+
+/* ========================================================= */
+/* ===================== END SCREEN ======================== */
+/* ========================================================= */
+
+.end-screen {
+
+  position: fixed;
+  inset: 0;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  flex-direction: column;
+
+  gap: 20px;
+
+  background:
+    radial-gradient(circle at top, rgba(120,160,255,0.3), transparent 40%),
+    linear-gradient(180deg, #07101f, #10254a);
+
+  z-index: 99999;
+
+  animation: fadeInEnd 1.2s ease forwards;
+
+}
+
+.end-title {
+
+  font-size: clamp(2.5rem, 10vw, 4rem);
+
   font-weight: 700;
-  letter-spacing: 1px;
-  text-transform: uppercase;
+
+  letter-spacing: -0.06em;
+
 }
 
-.footer strong {
-  color: var(--yellow);
+.end-sub {
+
+  color: var(--text-soft);
+
+  font-size: 1rem;
+
 }
 
-/* END SCREEN */
+@keyframes fadeInEnd {
 
-.finished {
-  width: 100%;
-  max-width: 650px;
-  text-align: left;
-  border-top: 5px solid var(--yellow);
-  padding-top: 24px;
-  animation: factReveal .9s ease;
+  from {
+    opacity: 0;
+    transform: scale(1.05);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+
 }
 
-.finished-mark {
-  width: 44px;
-  height: 44px;
-  margin-bottom: 20px;
-  color: var(--yellow);
+/* ========================================================= */
+/* ====================== CONFETTI ========================= */
+/* ========================================================= */
+
+.confetti {
+
+  position: fixed;
+
+  width: 8px;
+  height: 8px;
+
+  top: -20px;
+
+  border-radius: 999px;
+
+  animation: confettiFall linear forwards;
+
+  pointer-events: none;
+
+  z-index: 999999;
+
 }
 
-.finished-mark svg {
-  width: 100%;
-  height: 100%;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.6;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+@keyframes confettiFall {
+
+  to {
+    transform:
+      translateY(120vh)
+      rotate(720deg);
+
+    opacity: 0;
+  }
+
 }
 
-.finished h1 {
-  font-size: clamp(40px, 9vw, 70px);
-  font-weight: 900;
-  letter-spacing: -3px;
-}
+/* ========================================================= */
+/* ==================== RESPONSIVE ========================= */
+/* ========================================================= */
 
-.finished h1 span {
-  background: var(--yellow);
-  color: var(--black);
-  padding: 0 5px;
-}
+@media (max-width: 900px) {
 
-.finished p {
-  margin-top: 15px;
-  color: var(--muted);
-  font-size: 13px;
-}
+  .grid {
 
-/* RESPONSIVE WIDTH */
+    grid-template-columns: repeat(2, 1fr);
+
+  }
+
+  
+
+}
 
 @media (max-width: 480px) {
-  .hero-aside {
-    max-width: 105px;
-    font-size: 9px;
+
+  .glass-panel {
+
+    padding-left: 18px;
+    padding-right: 18px;
+
   }
 
-  .heading {
-    font-size: clamp(35px, 10vw, 47px);
-    letter-spacing: -2.5px;
+  .grid {
+
+    gap: 12px;
+
   }
 
-  .time-number {
-    font-size: clamp(27px, 7vw, 36px);
-    letter-spacing: -1.7px;
+  .time-card {
+
+    min-height: 92px;
+
   }
 
-  .time-cell {
-    padding: 11px 5px;
-  }
-
-  .time-label {
-    font-size: 8px;
-    letter-spacing: .7px;
-  }
-
-  .stat-card {
-    padding: 8px;
-  }
-
-  .stat-value {
-    font-size: clamp(8px, 2.5vw, 17px);
-  }
-
-  .stat-label {
-    font-size: 7px;
-    letter-spacing: .45px;
-  }
-
-  .fact-display {
-    padding: 17px;
-  }
-
-  .fact-text {
-    font-size: 14px;
-  }
 }
 
-/* SHORT SCREENS */
-
-@media (max-height: 650px) {
-  .shell {
-    gap: 6px;
-  }
-
-  .masthead {
-    padding-bottom: 6px;
-  }
-
-  .heading {
-    font-size: clamp(32px, 5vw, 43px);
-  }
-
-  .kicker {
-    margin-bottom: 5px;
-  }
-
-  .time-cell {
-    padding-top: 8px;
-    padding-bottom: 8px;
-  }
-
-  .stats-grid {
-    height: 110px;
-  }
-
-  .facts-heading {
-    padding: 5px 0;
-  }
-
-  .fact-display {
-    padding: 12px 18px;
-  }
-
-  .fact-category {
-    margin-bottom: 7px;
-  }
-
-  .fact-text {
-    font-size: 13px;
-    line-height: 1.45;
-  }
-
-  .footer {
-    padding-top: 5px;
-  }
-}
-
-@media (max-height: 520px) {
-  .app {
-    padding-top: 5px;
-    padding-bottom: 5px;
-  }
-
-  .shell {
-    gap: 5px;
-  }
-
-  .hero-aside,
-  .footer {
-    display: none;
-  }
-
-  .kicker {
-    font-size: 8px;
-    margin-bottom: 4px;
-  }
-
-  .heading {
-    font-size: 33px;
-  }
-
-  .time-cell {
-    padding: 6px;
-  }
-
-  .time-number {
-    font-size: 27px;
-  }
-
-  .time-label {
-    margin-top: 4px;
-  }
-
-  .stats-grid {
-    height: 96px;
-    gap: 5px;
-  }
-
-  .stat-card {
-    padding: 5px 8px;
-  }
-
-  .stat-icon {
-    width: 14px;
-    height: 14px;
-  }
-
-  .facts-heading {
-    padding: 4px 0;
-  }
-
-  .fact-display {
-    padding: 8px 14px;
-  }
-
-  .fact-category {
-    margin-bottom: 5px;
-  }
-
-  .fact-text {
-    font-size: 11px;
-    line-height: 1.4;
-  }
-
-  .fact-controls {
-    padding-top: 5px;
-  }
-}
+/* ========================================================= */
+/* ================= REDUCED MOTION ======================== */
+/* ========================================================= */
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: .01ms !important;
-    transition-duration: .01ms !important;
+
+  * {
+    animation: none !important;
+    transition: none !important;
   }
+
 }
+
 </style>
 </head>
-
 <body>
 
-<div class="app" id="app">
+<div class="orb orb-a"></div>
+<div class="orb orb-b"></div>
+<div class="orb orb-c"></div>
 
-<main class="shell">
+<div class="app-shell">
 
-  <header class="masthead">
-    <div class="logo">THE WAIT<span>.</span></div>
+  <div class="glass-panel">
 
-    <div class="masthead-right">
-      <span class="live-dot"></span>
-      LIVE COUNTDOWN
-    </div>
-  </header>
+    <div class="header">
 
-  <section class="hero">
-    <div>
-      <div class="kicker">A little closer, every second.</div>
-      <h1 class="heading">Until <span>then.</span></h1>
-    </div>
+      <div class="title-group">
 
-    <div class="hero-aside">
-      Some things are worth waiting for.
-      Every second brings you closer.
-    </div>
-  </section>
+        <h1 class="main-title">Countdown</h1>
 
-  <section class="timer" aria-label="Time remaining">
+        
 
-    <div class="time-cell">
-      <div class="time-number" id="days">000</div>
-      <div class="time-label">DAYS</div>
-    </div>
-
-    <div class="time-cell">
-      <div class="time-number" id="hours">00</div>
-      <div class="time-label">HOURS</div>
-    </div>
-
-    <div class="time-cell">
-      <div class="time-number" id="minutes">00</div>
-      <div class="time-label">MINUTES</div>
-    </div>
-
-    <div class="time-cell">
-      <div class="time-number" id="seconds">00</div>
-      <div class="time-label">SECONDS</div>
-    </div>
-
-  </section>
-
-  <section class="progress-section">
-
-    <div class="progress-meta">
-      <span>Time elapsed</span>
-      <span class="progress-percent" id="percentage">0.00%</span>
-    </div>
-
-    <div
-      class="progress-track"
-      id="progressTrack"
-      role="progressbar"
-      aria-label="Countdown progress"
-      aria-valuemin="0"
-      aria-valuemax="100"
-      aria-valuenow="0"
-    >
-      <div class="progress-fill" id="progress"></div>
-    </div>
-
-  </section>
-
-  <section class="stats-section">
-
-    <div class="section-heading">
-      <div class="section-title">Meanwhile, in numbers.</div>
-      <div class="section-note">ESTIMATED FIGURES</div>
-    </div>
-
-    <div class="stats-grid">
-
-      <article class="stat-card">
-        <div class="stat-top">
-          <span class="stat-icon">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M20.8 8.7c0 5.5-8.8 11-8.8 11s-8.8-5.5-8.8-11A4.7 4.7 0 0 1 12 6.1a4.7 4.7 0 0 1 8.8 2.6Z"/>
-            </svg>
-          </span>
-        </div>
-        <div>
-          <div class="stat-value" id="heartbeats">0</div>
-          <div class="stat-label">Heartbeats</div>
-        </div>
-      </article>
-
-      <article class="stat-card">
-        <div class="stat-top">
-          <span class="stat-icon">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M12 3v8"/>
-              <path d="M12 11c-1.5-3.5-7-4-8-1-1.5 4 1 8 6 9"/>
-              <path d="M12 11c1.5-3.5 7-4 8-1 1.5 4-1 8-6 9"/>
-              <path d="M12 11v9"/>
-            </svg>
-          </span>
-        </div>
-        <div>
-          <div class="stat-value" id="breaths">0</div>
-          <div class="stat-label">Breaths</div>
-        </div>
-      </article>
-
-      <article class="stat-card">
-        <div class="stat-top">
-          <span class="stat-icon">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M3 18h18"/>
-              <path d="M5 18V8l7-4 7 4v10"/>
-              <path d="M9 18v-5h6v5"/>
-              <path d="M9 9h.01M15 9h.01"/>
-            </svg>
-          </span>
-        </div>
-        <div>
-          <div class="stat-value" id="sleep">0</div>
-          <div class="stat-label">Hours of sleep</div>
-        </div>
-      </article>
-
-      <article class="stat-card">
-        <div class="stat-top">
-          <span class="stat-icon">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <circle cx="12" cy="12" r="2"/>
-              <ellipse cx="12" cy="12" rx="10" ry="4.5" transform="rotate(-30 12 12)"/>
-              <circle cx="20.5" cy="5.5" r="1"/>
-            </svg>
-          </span>
-        </div>
-        <div>
-          <div class="stat-value" id="distance">0</div>
-          <div class="stat-label">Miles around the Sun</div>
-        </div>
-      </article>
-
-      <article class="stat-card">
-        <div class="stat-top">
-          <span class="stat-icon">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M19 15.5A8 8 0 0 1 8.5 5 8 8 0 1 0 19 15.5Z"/>
-              <path d="m17 4 .5 1.5L19 6l-1.5.5L17 8l-.5-1.5L15 6l1.5-.5Z"/>
-            </svg>
-          </span>
-        </div>
-        <div>
-          <div class="stat-value" id="moons">0</div>
-          <div class="stat-label">Lunar cycles</div>
-        </div>
-      </article>
-
-      <article class="stat-card">
-        <div class="stat-top">
-          <span class="stat-icon">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <rect x="4" y="3" width="16" height="18" rx="1"/>
-              <path d="m10 8 5 4-5 4Z"/>
-              <path d="M4 7h16M4 17h16"/>
-            </svg>
-          </span>
-        </div>
-        <div>
-          <div class="stat-value" id="movies">0</div>
-          <div class="stat-label">90-minute films</div>
-        </div>
-      </article>
-
-    </div>
-
-  </section>
-
-  <section class="facts-section">
-
-    <div class="facts-heading">
-
-      <div class="facts-title">The waiting room<span>.</span></div>
-
-      <div class="facts-actions">
-        <button class="shuffle-button" id="shuffle" type="button">
-          Surprise me
-
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M5 12h14"/>
-            <path d="m13 6 6 6-6 6"/>
-          </svg>
-        </button>
       </div>
 
-    </div>
+      <div class="live-pill">
 
-    <!-- Only one fact is visible at any time. -->
+        <div class="live-dot"></div>
 
-    <div class="fact-display" aria-live="polite" aria-atomic="true">
-
-      <div class="fact-content" id="factContent">
-
-        <div class="fact-category" id="factCategory">
-          PHOTOGRAPHY
+        <div class="live-text">
+          Live
         </div>
-
-        <p class="fact-text" id="factText">
-          Every photograph is a decision about what to leave inside
-          the frame, and what to leave out.
-        </p>
 
       </div>
 
     </div>
 
-    <div class="fact-controls">
+    <div class="hero-card">
 
-      <div class="fact-nav">
+      <div class="progress-top">
 
-        <button
-          class="icon-button"
-          id="previous"
-          type="button"
-          aria-label="Previous fact"
-        >
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M19 12H5"/>
-            <path d="m11 18-6-6 6-6"/>
-          </svg>
-        </button>
+        <div class="progress-label">
+          Progress
+        </div>
 
-        <button
-          class="icon-button"
-          id="next"
-          type="button"
-          aria-label="Next fact"
-        >
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M5 12h14"/>
-            <path d="m13 6 6 6-6 6"/>
-          </svg>
-        </button>
+        <div class="progress-value" id="progressValue">
+          0.00%
+        </div>
 
       </div>
 
-      <div class="section-note">A little something to pass the time.</div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+
+      <div class="meta-row">
+
+        <div class="meta-block">
+          <div>Days elapsed</div>
+          <div class="meta-value" id="elapsedDays">
+            0
+          </div>
+        </div>
+
+        <div class="meta-block" style="text-align:right;">
+          <div>Timezone</div>
+          <div class="meta-value">
+            EST
+          </div>
+        </div>
+
+      </div>
 
     </div>
 
-  </section>
+    <div class="grid">
 
-  <footer class="footer">
-    <span>EVERY SECOND COUNTS.</span>
-    <strong>STAY CURIOUS.</strong>
-  </footer>
+      <div class="time-card">
+        <div class="time-value" id="years">0</div>
+        <div class="time-label">YEARS</div>
+      </div>
 
-</main>
+      <div class="time-card">
+        <div class="time-value" id="months">0</div>
+        <div class="time-label">MONTHS</div>
+      </div>
+
+      <div class="time-card">
+        <div class="time-value" id="weeks">0</div>
+        <div class="time-label">WEEKS</div>
+      </div>
+
+      <div class="time-card">
+        <div class="time-value" id="days">0</div>
+        <div class="time-label">DAYS</div>
+      </div>
+
+      <div class="time-card">
+        <div class="time-value" id="hours">0</div>
+        <div class="time-label">HOURS</div>
+      </div>
+
+      <div class="time-card">
+        <div class="time-value" id="minutes">0</div>
+        <div class="time-label">MINUTES</div>
+      </div>
+
+      <div class="time-card" style="grid-column: span 2;">
+        <div class="time-value" id="seconds">0</div>
+        <div class="time-label">SECONDS</div>
+      </div>
+
+    </div>
+
+    <div class="footer">
+
+      <div class="footer-pill" id="footerText">
+        Every second counts.
+      </div>
+
+    </div>
+
+  </div>
+
 </div>
 
 <script>
 
-/* =========================================
-   COUNTDOWN SETTINGS
-========================================= */
+/* ========================================================= */
+/* ===================== EST OFFSET ======================== */
+/* ========================================================= */
 
-// February 3, 2028, at 4:00 PM Eastern Standard Time.
-// The target date is intentionally not displayed.
+function getESTOffsetMs() {
 
-const START = new Date(
-  "2026-02-03T00:00:00-05:00"
-).getTime();
+  const now = new Date();
 
-const END = new Date(
-  "2028-02-03T16:00:00-05:00"
-).getTime();
-
-
-/* =========================================
-   HELPERS
-========================================= */
-
-const $ = id => document.getElementById(id);
-
-const numberFormat = new Intl.NumberFormat("en-US", {
-  maximumFractionDigits: 0
-});
-
-function formatted(value) {
-  return numberFormat.format(
-    Math.max(0, Math.floor(value))
+  const est = new Date(
+    new Intl.DateTimeFormat(
+      "en-US",
+      {
+        timeZone: "America/New_York",
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit",
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+        hour12: false
+      }
+    ).format(now)
   );
+
+  return est.getTime() - now.getTime();
+
 }
 
+const EST_OFFSET = getESTOffsetMs();
 
-/* =========================================
-   COUNTDOWN
-========================================= */
+/* ========================================================= */
+/* ======================= DATES =========================== */
+/* ========================================================= */
 
-let finished = false;
+const START = new Date("2026-02-03T00:00:00-05:00").getTime();
+const MID   = new Date("2027-02-03T00:00:00-05:00").getTime();
+const END   = new Date("2028-02-03T00:00:00-05:00").getTime();
+
+/* ========================================================= */
+/* ===================== REFERENCES ======================== */
+/* ========================================================= */
+
+const yearsEl = document.getElementById("years");
+const monthsEl = document.getElementById("months");
+const weeksEl = document.getElementById("weeks");
+const daysEl = document.getElementById("days");
+const hoursEl = document.getElementById("hours");
+const minutesEl = document.getElementById("minutes");
+const secondsEl = document.getElementById("seconds");
+
+const progressFill = document.getElementById("progressFill");
+const progressValue = document.getElementById("progressValue");
+const elapsedDays = document.getElementById("elapsedDays");
+const footerText = document.getElementById("footerText");
+
+/* ========================================================= */
+/* ====================== UTILITIES ======================== */
+/* ========================================================= */
+
+function nowEST() {
+  return Date.now() + EST_OFFSET;
+}
+
+function pad(value) {
+  return String(value).padStart(2, "0");
+}
+
+/* ========================================================= */
+/* ====================== CONFETTI ========================= */
+/* ========================================================= */
+
+function confetti(amount = 140) {
+
+  for (let i = 0; i < amount; i++) {
+
+    const piece = document.createElement("div");
+
+    piece.className = "confetti";
+
+    piece.style.left = Math.random() * 100 + "vw";
+
+    piece.style.background =
+      `hsl(${Math.random() * 360}, 100%, 65%)`;
+
+    piece.style.animationDuration =
+      2 + Math.random() * 3 + "s";
+
+    piece.style.opacity =
+      0.6 + Math.random() * 0.4;
+
+    document.body.appendChild(piece);
+
+    setTimeout(() => {
+      piece.remove();
+    }, 5000);
+
+  }
+
+}
+
+/* ========================================================= */
+/* =================== EVENT TRACKERS ====================== */
+/* ========================================================= */
+
+let halfwayTriggered = false;
+let endTriggered = false;
+
+/* ========================================================= */
+/* ====================== MAIN LOOP ======================== */
+/* ========================================================= */
 
 function update() {
 
-  const now = Date.now();
+  const now = nowEST();
+
+  if (!halfwayTriggered && now >= MID) {
+
+    halfwayTriggered = true;
+
+    footerText.textContent = "One year remaining.";
+
+    confetti(120);
+
+  }
 
   if (now >= END) {
-    finish();
+
+    if (!endTriggered) {
+
+      endTriggered = true;
+
+      confetti(240);
+
+    }
+
+    document.body.innerHTML = `
+
+      <div class="end-screen">
+
+        <div class="end-title">
+          📞 Call today?
+        </div>
+
+        <div class="end-sub">
+          February 3rd, 2028 has arrived.
+        </div>
+
+      </div>
+
+    `;
+
     return;
+
   }
 
   const remaining = END - now;
+
   const totalSeconds = Math.floor(remaining / 1000);
 
-  const days = Math.floor(totalSeconds / 86400);
-  const hours = Math.floor((totalSeconds % 86400) / 3600);
-  const minutes = Math.floor((totalSeconds % 3600) / 60);
   const seconds = totalSeconds % 60;
+  const totalMinutes = Math.floor(totalSeconds / 60);
 
-  $("days").textContent = String(days).padStart(3, "0");
-  $("hours").textContent = String(hours).padStart(2, "0");
-  $("minutes").textContent = String(minutes).padStart(2, "0");
-  $("seconds").textContent = String(seconds).padStart(2, "0");
+  const minutes = totalMinutes % 60;
+  const totalHours = Math.floor(totalMinutes / 60);
 
+  const hours = totalHours % 24;
+  const totalDays = Math.floor(totalHours / 24);
 
-  /* PROGRESS */
+  const years = Math.floor(totalDays / 365.25);
+  const months = Math.floor(totalDays / 30.44) % 12;
+  const weeks = Math.floor(totalDays / 7) % 4;
+  const days = totalDays % 7;
 
-  const percent = Math.max(
-    0,
-    Math.min(100, ((now - START) / (END - START)) * 100)
-  );
+  yearsEl.textContent = years;
+  monthsEl.textContent = months;
+  weeksEl.textContent = weeks;
+  daysEl.textContent = days;
+  hoursEl.textContent = pad(hours);
+  minutesEl.textContent = pad(minutes);
+  secondsEl.textContent = pad(seconds);
 
-  $("percentage").textContent = percent.toFixed(2) + "%";
-  $("progress").style.width = percent + "%";
+  const rawPercent =
+    ((now - START) / (END - START)) * 100;
 
-  $("progressTrack").setAttribute(
-    "aria-valuenow",
-    percent.toFixed(2)
-  );
+  let shownPercent = rawPercent;
 
-
-  /* LIVE STATISTICS */
-
-  const secondsRemaining = remaining / 1000;
-  const minutesRemaining = secondsRemaining / 60;
-  const hoursRemaining = secondsRemaining / 3600;
-  const daysRemaining = secondsRemaining / 86400;
-
-  // Estimated 72 heartbeats per minute.
-  $("heartbeats").textContent =
-    formatted(minutesRemaining * 72);
-
-  // Estimated 16 breaths per minute.
-  $("breaths").textContent =
-    formatted(minutesRemaining * 16);
-
-  // Assumed 8 hours of sleep each day.
-  $("sleep").textContent =
-    formatted(daysRemaining * 8);
-
-  // Earth's approximate orbital speed: 66,600 mph.
-  $("distance").textContent =
-    formatted(hoursRemaining * 66600);
-
-  // Average lunar cycle: approximately 29.53 days.
-  $("moons").textContent =
-    (daysRemaining / 29.53).toFixed(1);
-
-  // Number of 90-minute films that fit into the remaining time.
-  $("movies").textContent =
-    formatted(hoursRemaining / 1.5);
-
-}
-
-
-/* =========================================
-   100 INTEREST-BASED FUN FACTS
-========================================= */
-
-const facts = [
-
-  // PHOTOGRAPHY
-
-  {
-    category: "Photography",
-    text: "The f-number on a camera lens is a ratio between focal length and aperture diameter. A smaller f-number means a larger opening."
-  },
-  {
-    category: "Photography",
-    text: "One exposure stop represents a doubling or halving of the amount of light reaching the camera sensor."
-  },
-  {
-    category: "Photography",
-    text: "A shutter speed of 1/1000 of a second can freeze motion that would look like a blur at slower speeds."
-  },
-  {
-    category: "Photography",
-    text: "RAW image files preserve much more of the original sensor information than ordinary JPEG files, giving photographers more editing flexibility."
-  },
-  {
-    category: "Photography",
-    text: "Bokeh comes from the Japanese word 'boke,' meaning blur or haze. It describes the aesthetic quality of out-of-focus areas."
-  },
-  {
-    category: "Photography",
-    text: "A prime lens has one fixed focal length, while a zoom lens can change its focal length."
-  },
-  {
-    category: "Photography",
-    text: "Perspective is determined by where the camera is positioned. Changing the focal length alone does not change perspective."
-  },
-  {
-    category: "Photography",
-    text: "A histogram lets photographers inspect the distribution of brightness in an image without relying entirely on how it looks on a screen."
-  },
-  {
-    category: "Photography",
-    text: "A true 1:1 macro lens can reproduce a subject at life size on the camera sensor."
-  },
-  {
-    category: "Photography",
-    text: "Panning involves moving the camera alongside a moving subject, keeping the subject relatively sharp while blurring the background."
-  },
-  {
-    category: "Photography",
-    text: "Long exposure photography can turn moving water into a smooth, almost mist-like texture."
-  },
-  {
-    category: "Photography",
-    text: "A traditional 35mm film frame measures 36 by 24 millimeters."
-  },
-
-  // BASKETBALL
-
-  {
-    category: "Basketball",
-    text: "Basketball was invented in 1891 by James Naismith, a physical education instructor in Springfield, Massachusetts."
-  },
-  {
-    category: "Basketball",
-    text: "The original basketball baskets were actual peach baskets. Someone had to retrieve the ball after every successful shot."
-  },
-  {
-    category: "Basketball",
-    text: "A regulation basketball hoop is exactly 10 feet above the playing surface."
-  },
-  {
-    category: "Basketball",
-    text: "A standard basketball rim has an inside diameter of 18 inches."
-  },
-  {
-    category: "Basketball",
-    text: "The NBA introduced the 24-second shot clock in 1954 to make games faster and more exciting."
-  },
-  {
-    category: "Basketball",
-    text: "The NBA introduced the three-point line at the beginning of the 1979–80 season."
-  },
-  {
-    category: "Basketball",
-    text: "The WNBA played its inaugural season in 1997."
-  },
-  {
-    category: "Basketball",
-    text: "Men's basketball became an official Olympic medal sport at the 1936 Berlin Games. Women's basketball followed in 1976."
-  },
-  {
-    category: "Basketball",
-    text: "Each basketball team has five players on the court at one time."
-  },
-  {
-    category: "Basketball",
-    text: "An NBA basketball court is 94 feet long and 50 feet wide."
-  },
-  {
-    category: "Basketball",
-    text: "A standard NBA men's basketball has a circumference of approximately 29.5 inches."
-  },
-  {
-    category: "Basketball",
-    text: "The free-throw line is 15 feet from the plane of the backboard."
-  },
-
-  // MUSIC AND AUDIO
-
-  {
-    category: "Music",
-    text: "A standard modern piano has 88 keys: 52 white keys and 36 black keys."
-  },
-  {
-    category: "Music",
-    text: "The commonly used concert pitch is A4 at 440 Hz, although orchestras sometimes tune to a slightly different frequency."
-  },
-  {
-    category: "Music",
-    text: "Moving up one octave doubles a sound's frequency. Moving down one octave halves it."
-  },
-  {
-    category: "Music",
-    text: "BPM stands for beats per minute. It measures the tempo of a piece of music."
-  },
-  {
-    category: "Audio",
-    text: "Stereo audio uses two separate channels, usually representing left and right."
-  },
-  {
-    category: "Audio",
-    text: "XLR cables commonly carry balanced audio signals, which help reject electromagnetic interference over long cable runs."
-  },
-  {
-    category: "Audio",
-    text: "Dynamic microphones generate an electrical signal through electromagnetic induction."
-  },
-  {
-    category: "Audio",
-    text: "Many condenser microphones use phantom power, commonly supplied at 48 volts, to operate their electronics."
-  },
-  {
-    category: "Audio",
-    text: "Compact discs use a digital audio sampling rate of 44,100 samples per second."
-  },
-  {
-    category: "Music",
-    text: "Vinyl records commonly play at 33⅓ or 45 revolutions per minute."
-  },
-  {
-    category: "Music",
-    text: "A standard tabla set consists of two drums: the smaller dayan and the larger bayan."
-  },
-  {
-    category: "Music",
-    text: "In Hindustani classical music, a raga is a melodic framework defined by characteristic notes and ways of moving between them."
-  },
-
-  // POETRY AND LITERATURE
-
-  {
-    category: "Poetry",
-    text: "A sonnet traditionally contains 14 lines, although different sonnet traditions use different rhyme schemes."
-  },
-  {
-    category: "Poetry",
-    text: "The Shakespearean sonnet uses three quatrains followed by a final rhyming couplet: ABAB CDCD EFEF GG."
-  },
-  {
-    category: "Poetry",
-    text: "Iambic pentameter contains five iambs per line, each generally following an unstressed-stressed rhythm."
-  },
-  {
-    category: "Poetry",
-    text: "Traditional Japanese haiku follows a 5-7-5 pattern of sound units called on, which are not exactly the same as English syllables."
-  },
-  {
-    category: "Poetry",
-    text: "A ghazal is traditionally built from independent couplets that are connected through a shared poetic form."
-  },
-  {
-    category: "Poetry",
-    text: "In a ghazal, the radif is a recurring word or phrase at the end of lines, following the rhyme known as qafia."
-  },
-  {
-    category: "Poetry",
-    text: "Enjambment happens when a sentence or thought continues from one poetic line into the next without a grammatical pause."
-  },
-  {
-    category: "Poetry",
-    text: "A caesura is a deliberate pause within a poetic line, often created by punctuation or the natural rhythm of speech."
-  },
-  {
-    category: "Poetry",
-    text: "Alliteration is the repetition of similar initial consonant sounds in nearby words."
-  },
-  {
-    category: "Poetry",
-    text: "Anaphora is a literary technique that repeats a word or phrase at the beginning of successive lines or sentences."
-  },
-  {
-    category: "Poetry",
-    text: "A villanelle has 19 lines and uses two repeating refrains throughout its structure."
-  },
-  {
-    category: "Poetry",
-    text: "A sestina has 39 lines. Six end words rotate through a carefully structured pattern across its stanzas."
-  },
-
-  // ARCHITECTURE AND DESIGN
-
-  {
-    category: "Architecture",
-    text: "The Bauhaus school was founded in 1919 in Weimar, Germany, by architect Walter Gropius."
-  },
-  {
-    category: "Architecture",
-    text: "The word Brutalism is associated with the French term béton brut, meaning raw concrete."
-  },
-  {
-    category: "Architecture",
-    text: "The Pantheon in Rome has a circular opening at the top of its dome called the oculus."
-  },
-  {
-    category: "Architecture",
-    text: "The Pantheon's enormous dome is made from unreinforced Roman concrete."
-  },
-  {
-    category: "Architecture",
-    text: "Gothic flying buttresses transfer the outward forces of tall walls and vaulted ceilings to supports outside the building."
-  },
-  {
-    category: "Architecture",
-    text: "An arch works by transferring loads through its curved structure and into its supporting sides."
-  },
-  {
-    category: "Design",
-    text: "A4 paper measures 210 by 297 millimeters. Its proportions are based on the square root of two."
-  },
-  {
-    category: "Typography",
-    text: "A serif typeface has small finishing strokes at the ends of some letterforms. Sans-serif typefaces do not."
-  },
-  {
-    category: "Typography",
-    text: "Kerning adjusts the spacing between specific pairs of letters, while tracking changes spacing across an entire selection."
-  },
-  {
-    category: "Typography",
-    text: "The x-height of a font describes the height of its lowercase x and helps influence how large text appears."
-  },
-  {
-    category: "Fashion",
-    text: "Satin is a type of fabric weave, not a specific material. Satin can be made from silk, polyester, and other fibers."
-  },
-  {
-    category: "Fashion",
-    text: "Notch, peak, and shawl are three common lapel styles found on jackets and suits."
-  },
-
-  // FILM AND VIDEO
-
-  {
-    category: "Film",
-    text: "The traditional frame rate for theatrical cinema is 24 frames per second."
-  },
-  {
-    category: "Film",
-    text: "The 180-degree shutter rule suggests a shutter speed roughly twice the frame rate for natural-looking motion blur."
-  },
-  {
-    category: "Film",
-    text: "The 16:9 aspect ratio became a widespread standard for modern television, online video, and digital displays."
-  },
-  {
-    category: "Film",
-    text: "A jump cut creates an abrupt change in time or continuity by removing part of an action."
-  },
-  {
-    category: "Film",
-    text: "A match cut connects two shots through a similar visual shape, movement, sound, or idea."
-  },
-  {
-    category: "Film",
-    text: "Foley artists recreate everyday sounds in studios, including footsteps, clothing movement, and object handling."
-  },
-  {
-    category: "Film",
-    text: "ADR stands for automated dialogue replacement. It involves recording dialogue again after filming."
-  },
-  {
-    category: "Film",
-    text: "Color grading can change the atmosphere of a film by adjusting contrast, saturation, brightness, and color."
-  },
-  {
-    category: "Film",
-    text: "Storyboards use drawings to plan shots and sequences before a production is filmed."
-  },
-  {
-    category: "Video",
-    text: "B-roll is supplemental footage that adds context or visual variety to a main video."
-  },
-  {
-    category: "Video",
-    text: "Time-lapse photography captures images at intervals and plays them back at a normal video frame rate."
-  },
-  {
-    category: "Video",
-    text: "Slow-motion footage is often created by recording more frames per second than the final playback rate."
-  },
-
-  // TECHNOLOGY AND GAMING
-
-  {
-    category: "Technology",
-    text: "The QR code was invented in Japan in 1994 by a team at Denso Wave, originally to track parts in manufacturing."
-  },
-  {
-    category: "Technology",
-    text: "Unicode is a character-encoding standard designed to represent writing systems and symbols from around the world."
-  },
-  {
-    category: "Technology",
-    text: "HTML structures a webpage, CSS controls its presentation, and JavaScript adds behavior and interactivity."
-  },
-  {
-    category: "Technology",
-    text: "A USB-C connector describes the physical connector shape. It does not automatically guarantee a particular transfer speed."
-  },
-  {
-    category: "Technology",
-    text: "OLED displays use pixels that emit their own light, allowing individual pixels to switch off completely."
-  },
-  {
-    category: "Technology",
-    text: "Traditional LCD displays need a backlight because their liquid crystals control light rather than producing it."
-  },
-  {
-    category: "Technology",
-    text: "Mechanical keyboards use individual physical switches beneath their keys."
-  },
-  {
-    category: "Gaming",
-    text: "The Magnavox Odyssey, released in 1972, is widely recognized as the first commercial home video game console."
-  },
-  {
-    category: "Gaming",
-    text: "Atari's arcade version of Pong was released in 1972 and helped bring video games into mainstream public attention."
-  },
-  {
-    category: "Gaming",
-    text: "Tetris was created by Soviet software engineer Alexey Pajitnov in 1984."
-  },
-  {
-    category: "Gaming",
-    text: "Roblox officially launched in 2006, years before it became a major platform for user-created experiences."
-  },
-  {
-    category: "Technology",
-    text: "A display's refresh rate is measured in hertz, while video frame rate is measured in frames per second. They are related but not identical."
-  },
-
-  // SPACE AND SCIENCE
-
-  {
-    category: "Space",
-    text: "Light travels through a vacuum at approximately 299,792 kilometers per second."
-  },
-  {
-    category: "Space",
-    text: "Sunlight takes about 8 minutes and 20 seconds to reach Earth."
-  },
-  {
-    category: "Space",
-    text: "The Moon is tidally locked to Earth, which is why we see almost the same side of it all the time."
-  },
-  {
-    category: "Space",
-    text: "The International Space Station circles Earth approximately every 90 minutes."
-  },
-  {
-    category: "Space",
-    text: "Uranus rotates almost completely on its side, giving it unusually extreme seasonal patterns."
-  },
-  {
-    category: "Space",
-    text: "A year on Mercury lasts only 88 Earth days."
-  },
-  {
-    category: "Space",
-    text: "Jupiter's Great Red Spot is a massive storm that has existed for centuries."
-  },
-  {
-    category: "Space",
-    text: "Saturn's rings are made mostly of pieces of water ice, with some rocky material mixed in."
-  },
-  {
-    category: "Space",
-    text: "Venus rotates in the opposite direction to most planets in the Solar System."
-  },
-  {
-    category: "Space",
-    text: "Mars has two small moons: Phobos and Deimos."
-  },
-  {
-    category: "Space",
-    text: "The Sun contains about 99.8 percent of the total mass of the Solar System."
-  },
-  {
-    category: "Space",
-    text: "The Milky Way is thought to contain hundreds of billions of stars."
-  },
-  {
-    category: "Space",
-    text: "The Moon moves away from Earth by approximately 3.8 centimeters each year."
-  },
-  {
-    category: "Science",
-    text: "Auroras happen when charged particles interact with gases in a planet's upper atmosphere."
-  },
-  {
-    category: "Space",
-    text: "A solar eclipse can occur only during a new Moon, when the Moon passes between Earth and the Sun."
-  },
-  {
-    category: "Space",
-    text: "A light-year is a unit of distance. It measures how far light travels through space in one year."
+  if (shownPercent >= 100) {
+    shownPercent = 100;
   }
 
-];
+  progressFill.style.width =
+    shownPercent.toFixed(2) + "%";
 
+  progressValue.textContent =
+    shownPercent.toFixed(2) + "%";
 
-/* =========================================
-   SINGLE FACT DISPLAY
-========================================= */
-
-let currentFact = 0;
-
-function showFact(index) {
-
-  currentFact = (index + facts.length) % facts.length;
-
-  const content = $("factContent");
-  const category = $("factCategory");
-  const text = $("factText");
-
-  const fact = facts[currentFact];
-
-  // Restart the reveal animation.
-  content.style.animation = "none";
-  void content.offsetWidth;
-  content.style.animation = "";
-
-  category.textContent = fact.category;
-  text.textContent = fact.text;
+  elapsedDays.textContent =
+    Math.floor((now - START) / 86400000);
 
 }
 
-function nextFact() {
-  showFact(currentFact + 1);
-}
+/* ========================================================= */
+/* ===================== UPDATE RATE ======================= */
+/* ========================================================= */
 
-function previousFact() {
-  showFact(currentFact - 1);
-}
+setInterval(update, 100);
 
-
-/* =========================================
-   SURPRISE ME
-========================================= */
-
-function surpriseMe() {
-
-  if (facts.length <= 1) return;
-
-  let randomIndex;
-
-  do {
-    randomIndex = Math.floor(Math.random() * facts.length);
-  } while (randomIndex === currentFact);
-
-  showFact(randomIndex);
-
-}
-
-$("shuffle").addEventListener("click", surpriseMe);
-
-$("next").addEventListener("click", nextFact);
-
-$("previous").addEventListener("click", previousFact);
-
-
-/* =========================================
-   END SCREEN
-========================================= */
-
-function finish() {
-
-  if (finished) return;
-
-  finished = true;
-
-  $("app").innerHTML = `
-    <main style="
-      width:100%;
-      height:100%;
-      display:flex;
-      align-items:center;
-      justify-content:center;
-      padding:24px;
-    ">
-      <div class="finished">
-
-        <div class="finished-mark">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M7 3h3l2 5-3 2a16 16 0 0 0 5 5l2-3 5 2v3a2 2 0 0 1-2 2C10 19 5 14 5 5a2 2 0 0 1 2-2Z"/>
-          </svg>
-        </div>
-
-        <h1>Call <span>today?</span></h1>
-
-        <p>Some things are worth waiting for.</p>
-
-      </div>
-    </main>
-  `;
-
-}
-
-
-/* =========================================
-   INITIALIZE
-========================================= */
-
-showFact(0);
 update();
-
-setInterval(update, 1000);
 
 </script>
 
